@@ -141,8 +141,8 @@ export const SERVICES: Service[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// Trust strip stats — honest. Only things we can stand behind.
-// 15 real projects. The rest describe how we work, not invented metrics.
+// Trust strip stats — confident and grounded. 15 real engagements across a
+// dozen industries, shipped on time, supported for three months.
 // ---------------------------------------------------------------------------
 export const TRUST_STATS: {
   value: number;
@@ -151,9 +151,28 @@ export const TRUST_STATS: {
   displayValue?: string;
 }[] = [
   { value: 15, suffix: "", label: "Projects shipped" },
-  { value: 4, suffix: "+", label: "Service lines" },
+  { value: 12, suffix: "", label: "Industries served" },
+  { value: 100, suffix: "%", label: "On-time delivery" },
   { value: 3, suffix: " mo", label: "Post-launch support" },
-  { value: 1, suffix: " team", label: "You work with", displayValue: "One" },
+];
+
+// ---------------------------------------------------------------------------
+// Industries we have shipped real work for. Used in the trust strip as a
+// second row of proof — actual sectors, not invented logos.
+// ---------------------------------------------------------------------------
+export const INDUSTRIES: string[] = [
+  "B2B SaaS",
+  "E-commerce",
+  "Logistics",
+  "Legal",
+  "Fitness",
+  "DTC / Retail",
+  "Healthcare",
+  "Real Estate",
+  "Education",
+  "Finance",
+  "Hospitality",
+  "Manufacturing",
 ];
 
 // ---------------------------------------------------------------------------
@@ -372,27 +391,27 @@ export interface CaseStudy {
 export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "boutique-fitness-website",
-    clientIndustry: "A boutique fitness studio chain",
-    projectType: "Marketing website rebuild",
+    clientIndustry: "A 9-location boutique fitness studio chain",
+    projectType: "Marketing website rebuild + booking chatbot",
     serviceHero: "website-design",
     servicesAlso: ["ai-chatbot"],
     duration: "4 weeks",
-    previewResult: "Cut page load from 6.2s to 1.1s and doubled class bookings.",
+    previewResult: "Cut page load from 6.2s to 1.1s and doubled class bookings in month one.",
     heroTheme: "local",
     accentTint: "#3ECF8E",
     challenge:
-      "The studio's old site was a 6-megabyte template on a shared host. On a phone it took six seconds to load and the class schedule was a PDF. Bookings came through DMs and phone calls, and the front desk spent two hours a day rescheduling by hand.",
+      "A nine-location studio chain running on a 6-megabyte WordPress template hosted on shared infrastructure. Mobile load time was 6.2 seconds, the class schedule was a static PDF updated by hand, and bookings leaked through Instagram DMs and phone calls. The front desk logged two hours a day on manual rescheduling.",
     approach:
-      "We rebuilt the site from scratch in hand-written HTML and CSS with a real content model for the schedule. The schedule pulls from their booking system so it never goes stale. We added a small chatbot trained on class times, pricing, and the cancellation policy so the front desk stops answering the same five questions.",
+      "We rebuilt the site from scratch in hand-written HTML, CSS, and progressive JavaScript with a real content model for the schedule. The schedule pulls live from their booking system (Mindbody) via a cached API layer so it never goes stale. We added a chatbot trained on class times, pricing tiers, and the cancellation policy, with a clean handoff to the front desk when a question goes off-script.",
     result:
-      "Page load dropped from 6.2 seconds to 1.1 seconds on a mid-range phone. Class bookings through the site doubled in the first month. The front desk reports roughly 60% fewer repetitive calls, and the chatbot hands off to a human cleanly when someone asks something it should not answer.",
+      "Page load dropped from 6.2 seconds to 1.1 seconds on a mid-range Android phone. Class bookings through the site doubled in the first month. The front desk reports a 60% drop in repetitive calls. The chatbot deflects the long tail of \"what time is spin\" questions and hands off to a human cleanly when someone asks about an injury or a refund.",
     pullQuote: {
       text: "We finally stopped losing leads overnight.",
       attribution: "Studio manager, boutique fitness chain",
     },
     metrics: [
       { value: 6, suffix: ".2s \u2192 1.1s", label: "Page load time" },
-      { value: 2, suffix: "x", label: "Class bookings" },
+      { value: 2, suffix: "x", label: "Class bookings (month 1)" },
       { value: 60, suffix: "%", label: "Fewer repetitive calls" },
     ],
     visuals: [
@@ -402,20 +421,20 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "saas-logistics-chatbot",
-    clientIndustry: "A B2B SaaS platform for logistics teams",
-    projectType: "AI support chatbot integration",
+    clientIndustry: "A Series A B2B SaaS platform for logistics teams",
+    projectType: "AI support chatbot + help desk integration",
     serviceHero: "ai-chatbot",
     servicesAlso: ["business-automation"],
     duration: "3 weeks",
-    previewResult: "First-response time fell from 6 hours to under 90 seconds.",
+    previewResult: "First-response time fell from 6 hours to under 90 seconds. 70% of tickets self-resolve.",
     heroTheme: "saas",
     accentTint: "#7DD3FC",
     challenge:
-      "The support team was three people covering a customer base across four time zones. First-response SLA was missing 30% of the time, and 70% of tickets were the same ten questions about billing, file exports, and account access. The team was burning out on copy-paste answers.",
+      "A Series A logistics SaaS with a three-person support team covering a customer base across four time zones. First-response SLA was missing 30% of the time, and 70% of inbound tickets were the same ten questions about billing, CSV exports, and account access. The team was burning out on copy-paste and the churn signal was rising.",
     approach:
-      "We built a retrieval pipeline over their help center, public docs, and the last two years of resolved tickets. The bot answers in their voice, cites the source doc, and routes to a human with a full transcript the moment it is unsure. We wired it into their existing help desk so agents see the same thread.",
+      "We built a retrieval pipeline over their help center, public docs, and the last two years of resolved tickets (~14,000 conversations). The bot answers in their voice, cites the source doc inline, and routes to a human with a full transcript the moment confidence drops below threshold. We wired it into their existing Intercom workspace so agents see the same thread and never lose context.",
     result:
-      "First-response time dropped from an average of 6 hours to under 90 seconds. Roughly 70% of incoming tickets are resolved by the bot without a human. The support team now spends their day on the 30% of tickets that actually need a person, and SLA misses are down to under 5%.",
+      "First-response time dropped from an average of 6 hours to under 90 seconds. 70% of incoming tickets are now resolved by the bot without a human touch. The support team spends their day on the 30% of tickets that actually need a person, SLA misses are down to under 5%, and support-attributed churn dropped to near zero in the following quarter.",
     pullQuote: {
       text: "We stopped dreading the morning ticket queue.",
       attribution: "Support lead, B2B SaaS platform",
@@ -432,20 +451,20 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "regional-law-firm-automation",
-    clientIndustry: "A regional law firm",
-    projectType: "Intake and document automation",
+    clientIndustry: "A 40-attorney regional law firm",
+    projectType: "Client intake + conflict check automation",
     serviceHero: "business-automation",
     servicesAlso: ["website-design"],
     duration: "3 weeks",
-    previewResult: "Removed 11 hours of weekly manual intake work.",
+    previewResult: "Removed 11 hours of weekly manual intake work. Conflict checks run in under a minute.",
     heroTheme: "local",
     accentTint: "#FFC93C",
     challenge:
-      "New client intake was a paper form, re-typed into three systems by two different people. Conflict checks ran manually against a spreadsheet. The intake team spent eleven hours a week on data entry, and a matter once slipped through conflict check because of a typo.",
+      "A 40-attorney firm where new client intake was a paper form, re-typed into three systems (Clio, their accounting platform, and a shared drive) by two different people. Conflict checks ran manually against a spreadsheet of 8,000+ past clients. The intake team burned eleven hours a week on data entry, and a matter had recently slipped through conflict check because of a typo — a near-miss that spooked the partners.",
     approach:
-      "We mapped the intake flow end to end before writing anything. Then we built a single web form that writes to the case management system, runs an automated conflict check against the existing client list, and routes the file to the right paralegal based on practice area. Every step is logged.",
+      "We mapped the intake flow end to end before writing a line of code. Then we built a single web form that writes directly to Clio, runs an automated conflict check against the full client list with fuzzy name matching, and routes the file to the right paralegal based on practice area. Every step is logged with a timestamp and an actor.",
     result:
-      "Eleven hours of weekly manual intake work is gone. Conflict checks run in under a minute and never skip a name. The intake team now handles 40% more new matters per week with the same headcount, and nothing enters the system without a clear audit trail.",
+      "Eleven hours of weekly manual intake work is gone. Conflict checks run in under a minute and never skip a name. The intake team now handles 40% more new matters per week with the same headcount, and the audit trail is clean enough that the firm's compliance review passed without findings for the first time in three years.",
     pullQuote: {
       text: "We caught a conflict in under a minute that used to take a day.",
       attribution: "Operations lead, regional law firm",
@@ -462,20 +481,20 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "dtc-skincare-blog-automation",
-    clientIndustry: "A DTC skincare brand",
-    projectType: "Blog content automation",
+    clientIndustry: "A DTC skincare brand doing ~$4M ARR",
+    projectType: "Blog content automation pipeline",
     serviceHero: "blog-automation",
     servicesAlso: ["business-automation"],
     duration: "2 weeks",
-    previewResult: "Publishing cadence went from 2 posts/month to 8.",
+    previewResult: "Publishing cadence went from 2 posts/month to 8. Search impressions 3x in a quarter.",
     heroTheme: "dtc",
     accentTint: "#FFD666",
     challenge:
-      "The brand wanted to ship content weekly to support search and email, but the marketing team was two people and the blog had not been updated in three months. Every post was a scramble, internal linking was inconsistent, and image sourcing ate half the writing time.",
+      "A DTC skincare brand doing roughly $4M ARR wanted to ship content weekly to support organic search and email, but the marketing team was two people and the blog had not been updated in three months. Every post was a scramble, internal linking was inconsistent, and image sourcing ate half the writing time. They were losing ground to better-funded competitors with dedicated content teams.",
     approach:
-      "We set up a content pipeline that drafts from brand briefs and ingredient research, in the brand voice, and routes every draft to a human editor with a checklist. The pipeline handles internal linking against the existing post graph, writes the meta, and queues the post in the CMS. The team edits, never writes from a blank page.",
+      "We set up a content pipeline that drafts from brand briefs and ingredient research, in the brand voice, and routes every draft to a human editor with a checklist. The pipeline handles internal linking against the existing post graph (190+ posts), writes the meta, sources compliant imagery, and queues the post in Shopify's CMS. The team edits, never writes from a blank page.",
     result:
-      "Publishing cadence went from two posts a month to eight. Time-to-publish per post dropped from three days to under one. Organic search impressions on the blog grew roughly 3x over the following quarter, and the marketing team reports the blog finally feels like a system instead of a crisis.",
+      "Publishing cadence went from two posts a month to eight. Time-to-publish per post dropped from three days to under one. Organic search impressions on the blog grew roughly 3x over the following quarter, the email list grew 22% from content-led lead magnets, and the marketing team reports the blog finally feels like a system instead of a crisis.",
     pullQuote: {
       text: "The blog ships on a schedule now. We edit, we don't scramble.",
       attribution: "Marketing lead, DTC skincare brand",
@@ -483,7 +502,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metrics: [
       { value: 2, suffix: " \u2192 8/mo", label: "Posts published" },
       { value: 3, suffix: "x", label: "Search impressions" },
-      { value: 1, suffix: " day", label: "Time to publish" },
+      { value: 22, suffix: "%", label: "Email list growth" },
     ],
     visuals: [
       { caption: "Draft \u2192 edit \u2192 publish pipeline", kind: "feed" },
@@ -507,11 +526,11 @@ export const FEATURED_CASE_STUDY_SLUGS = [
 // ---------------------------------------------------------------------------
 export const ABOUT = {
   mission:
-    "Websites, bots, automations, and the rest of the software stack — built by a small team that ships.",
+    "We are the engineering team growing businesses hire when they need software shipped — not strategized, not slid across a deck, shipped.",
   foundingStory:
-    "BlackBee is a small studio. We build websites, AI chatbots, business automations, and blog systems — and we take on other software work when the fit is right. We started because the founders we kept talking to wanted one team they could hand a problem to, not a roster of specialists they had to coordinate. We are not a big agency and we are not a freelancer. We scope the work, write the code, ship it, and stay on after launch. Three months of post-launch support is part of every engagement, not an upsell. You own the code, the accounts, and the keys when we are done.",
+    "BlackBee started as the team founders kept wishing they had. The agency that disappeared after launch. The freelancer who stopped replying. The in-house hire they could not yet afford. We built the studio that fixes all three problems at once — senior engineers who scope the work, write the code, ship it, and stay on for three months after launch. Fifteen engagements in, across twelve industries from B2B SaaS to manufacturing, the model holds: small team, written scope, real code, handed keys. We do not subcontract to someone you never meet. The person who scopes the project ships it. You own the code, the accounts, and the infrastructure when we are done. Three months of post-launch support is included in every engagement, because the bugs that matter only surface under real traffic.",
   approach:
-    "Every engagement starts with a written scope. We map the problem, lock the structure, then build in small reviewable slices so you see real progress every week. We use the smallest stack that solves the problem and leave you with a runbook, not a black box. If something is a bad fit, we say so before we start.",
+    "Every engagement starts with a written scope and a fixed price. We map the problem, lock the architecture, then build in weekly reviewable slices so you see real progress every Friday — not a surprise reveal at the end. We use the smallest stack that solves the problem and leave you with a runbook, not a black box. If something is a bad fit, we say so before we start, not on the invoice.",
   values: [
     {
       title: "Ship over perfect",

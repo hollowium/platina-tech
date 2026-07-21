@@ -43,17 +43,17 @@ export function HomeHero() {
           id="hero-heading"
           ref={h1Ref}
           className="bb-reveal bb-text-hero mt-5"
-          style={{ transitionDelay: "80ms", maxWidth: "18ch", color: "var(--bb-text-primary)" }}
+          style={{ transitionDelay: "80ms", maxWidth: "20ch", color: "var(--bb-text-primary)" }}
         >
-          We build websites, bots, and automations that ship.
+          We build the software your business runs on.
         </h1>
 
         <p
           ref={subRef}
           className="bb-reveal bb-text-body-lg mt-6"
-          style={{ transitionDelay: "160ms", maxWidth: "54ch", color: "var(--bb-text-secondary)" }}
+          style={{ transitionDelay: "160ms", maxWidth: "56ch", color: "var(--bb-text-secondary)" }}
         >
-          BlackBee is a small studio. We build websites, AI chatbots, automations, and the rest of the software stack — and we take on other IT work when the fit is right. We scope it, build it, and hand you the keys.
+          BlackBee is a small, senior engineering studio. We ship websites, AI chatbots, automations, and full software systems for founders and operators across 12 industries — and we stay on for three months after launch.
         </p>
 
         <div

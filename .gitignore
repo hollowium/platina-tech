@@ -30,12 +30,13 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# env files — NEVER commit secrets. Use Vercel env vars in production.
+.env
+.env.*
+!.env.example
 
 # vercel
 .vercel
-
 
 # typescript
 *.tsbuildinfo
@@ -43,12 +44,36 @@ next-env.d.ts
 local-*
 .claude
 .z-ai-config
+
+# logs
 *.log
 dev.log
 dev.out.log
-test
+server.log
+
+# database (SQLite local dev — Vercel uses Postgres or external DB in prod)
+db/*.db
+db/*.db-journal
+db/*.db-wal
+db/*.db-shm
+
+# QA / scratch screenshots
+qa-*.png
+qa-*.jpeg
+qa-*.webp
+
+# internal handover / sandbox-only artifacts
+worklog.md
+tool-results/
+upload/
+download/
 prompt
 
-server.log
+# sandbox-only scripts and infra (not needed on Vercel)
+.zscripts/
+Caddyfile
+examples/
+mini-services/
+
 # Skills directory
 /skills/
