@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { CONTACT } from "@/lib/site/content";
 import { SectionHeading } from "@/components/site/ui/SectionHeading";
 import { useReveal } from "@/hooks/site/use-reveal";
-import { Check, AlertCircle, Loader2, ArrowRight, Mail, MapPin } from "lucide-react";
+import { Check, AlertCircle, Loader2, ArrowRight, Mail, Phone } from "lucide-react";
 
 type FormState = {
   name: string;
@@ -55,25 +55,47 @@ export function ContactPage() {
     setServerMsg("");
 
     try {
-      // TODO: point this at a real backend (Formspree / a serverless function /
-      // your own API). For now we simulate the network round-trip so the UI
-      // loading/success/error states are exercised end-to-end.
-      await new Promise((resolve, reject) => {
-        const ms = 900 + Math.random() * 600;
-        setTimeout(() => {
-          // Simulate a 5% failure so the error state is reachable in QA.
-          if (Math.random() < 0.05) reject(new Error("network"));
-          else resolve(undefined);
-        }, ms);
+      // Real backend: POST to /api/contact. The route validates again server-side,
+      // rate-limits per IP, and stores the submission in memory (swap for a
+      // database or inbox forwarder before launch — see the route file).
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
       });
+
+      let data: { ok?: boolean; message?: string; error?: string; errors?: Record<string, string> } = {};
+      try {
+        data = await res.json();
+      } catch {
+        // non-JSON response
+      }
+
+      if (!res.ok || !data.ok) {
+        setStatus("error");
+        if (data.errors) {
+          // Server-side validation errors — surface them inline.
+          setErrors(data.errors as Errors);
+          setServerMsg("Please fix the highlighted fields and try again.");
+        } else {
+          setServerMsg(
+            data.error ||
+              "Something went wrong sending the form. Try again, or email us directly."
+          );
+        }
+        return;
+      }
 
       setStatus("success");
       setForm(EMPTY);
-      setServerMsg("Thanks. We reply within one business day with a written note.");
+      setServerMsg(
+        data.message ||
+          "Thanks. We read every inquiry and reply with a written scope or a straight answer."
+      );
     } catch {
       setStatus("error");
       setServerMsg(
-        "Something went wrong sending the form. Try again, or email us directly at hello@blackbee.solutions."
+        "Network error sending the form. Try again, or email us directly."
       );
     }
   }
@@ -143,12 +165,20 @@ function ContactInfo() {
           <Mail size={18} style={{ color: "var(--bb-accent)" }} />
           {CONTACT.email}
         </a>
-        <p
-          className="bb-text-body mt-4 inline-flex items-center"
+        <a
+          href={`tel:${CONTACT.phone.replace(/[^0-9+]/g, "")}`}
+          className="bb-text-body mt-4 inline-flex items-center transition-colors hover:text-[var(--bb-accent)]"
           style={{ color: "var(--bb-text-secondary)", gap: "0.5rem" }}
         >
-          <MapPin size={16} style={{ color: "var(--bb-text-tertiary)" }} />
-          {CONTACT.location}
+          <Phone size={16} style={{ color: "var(--bb-text-tertiary)" }} />
+          {CONTACT.phone}
+        </a>
+        <p
+          className="bb-text-caption mt-5 inline-flex items-start"
+          style={{ color: "var(--bb-text-tertiary)", gap: "0.4rem", fontFamily: "var(--font-mono), ui-monospace, monospace" }}
+        >
+          <span style={{ color: "var(--bb-accent)" }}>*</span>
+          Placeholders — replace with real details before launch.
         </p>
       </div>
 
@@ -341,7 +371,7 @@ function ContactForm({
 
             <div className="mt-6 flex items-center justify-between gap-4">
               <p className="bb-text-caption" style={{ color: "var(--bb-text-tertiary)" }}>
-                We reply within one business day.
+                We read every inquiry.
               </p>
               <button
                 type="submit"

@@ -14,6 +14,7 @@ const SERVICE_LABELS: Record<ServiceSlug, string> = {
   "ai-chatbot": "Chatbots",
   "business-automation": "Automations",
   "blog-automation": "Blog Automation",
+  "all-it-solutions": "All IT",
 };
 
 type Filter = "all" | ServiceSlug;
@@ -40,17 +41,17 @@ export function WorkPage() {
             eyebrow="Work"
             accentEyebrow
             title="Case studies, grounded."
-            subtitle="Four representative engagements across our service lines. Clients are described by role and industry, not by name. Numbers are believable for the size of business described."
+            subtitle="A few representative engagements. Clients are described by role and industry, not by name. Numbers are illustrative, not audited."
           />
         </div>
       </section>
 
       <section className="bb-section">
         <div className="bb-container">
-          {/* Filter bar */}
+          {/* Filter bar — only show services that actually have case studies */}
           <div className="flex flex-wrap items-center" style={{ gap: "0.5rem", marginBottom: "clamp(2rem, 4vw, 3rem)" }}>
             <FilterPill active={filter === "all"} onClick={() => setFilter("all")} label="All work" />
-            {SERVICES.map((s) => (
+            {SERVICES.filter((s) => !s.isCatchAll).map((s) => (
               <FilterPill
                 key={s.slug}
                 active={filter === s.slug}

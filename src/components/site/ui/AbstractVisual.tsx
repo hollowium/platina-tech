@@ -21,7 +21,8 @@ type VisualKind =
   | "pipeline"
   | "feed"
   | "flow"
-  | "wireframe";
+  | "wireframe"
+  | "stack";
 
 interface AbstractVisualProps {
   kind: VisualKind;
@@ -85,6 +86,7 @@ export function AbstractVisual({
         {kind === "feed" && <FeedArt id={id} tint={tint} />}
         {kind === "flow" && <FlowArt id={id} tint={tint} />}
         {kind === "wireframe" && <WireframeArt id={id} tint={tint} />}
+        {kind === "stack" && <StackArt id={id} tint={tint} />}
       </svg>
     </div>
   );
@@ -281,6 +283,63 @@ function WireframeArt({ id, tint }: { id: string; tint: string }) {
 
       <rect x="50" y="228" width="300" height="24" rx="6" fill="#1B1B1F" stroke="#2A2A2F" />
       <rect x="64" y="236" width="180" height="8" rx="3" fill="#3A3A42" />
+    </g>
+  );
+}
+
+function StackArt({ id, tint }: { id: string; tint: string }) {
+  // A grid of capability tiles — represents the breadth of "all IT" work.
+  const tiles = [
+    { x: 40, y: 40, label: "API", accent: false },
+    { x: 110, y: 40, label: "CI/CD", accent: false },
+    { x: 180, y: 40, label: "DB", accent: true },
+    { x: 250, y: 40, label: "UI", accent: false },
+    { x: 320, y: 40, label: "AUTH", accent: false },
+    { x: 40, y: 100, label: "WIDGET", accent: false },
+    { x: 110, y: 100, label: "EXPORT", accent: false },
+    { x: 180, y: 100, label: "BOT", accent: true },
+    { x: 250, y: 100, label: "QUEUE", accent: false },
+    { x: 320, y: 100, label: "LOG", accent: false },
+    { x: 40, y: 160, label: "MAIL", accent: false },
+    { x: 110, y: 160, label: "SYNC", accent: false },
+    { x: 180, y: 160, label: "CRON", accent: false },
+    { x: 250, y: 160, label: "WEBHOOK", accent: true },
+    { x: 320, y: 160, label: "CACHE", accent: false },
+    { x: 40, y: 220, label: "PIPE", accent: false },
+    { x: 110, y: 220, label: "VM", accent: false },
+    { x: 180, y: 220, label: "ENV", accent: false },
+    { x: 250, y: 220, label: "DNS", accent: false },
+    { x: 320, y: 220, label: "MON", accent: false },
+  ];
+  return (
+    <g>
+      {tiles.map((t, i) => (
+        <g key={i} transform={`translate(${t.x}, ${t.y})`}>
+          <rect
+            width="56"
+            height="44"
+            rx="6"
+            fill={t.accent ? "#1B1B1F" : "#0F0F12"}
+            stroke={t.accent ? tint : "#2A2A2F"}
+            strokeWidth={t.accent ? 1.25 : 1}
+          />
+          {t.accent && (
+            <circle cx="10" cy="10" r="2.5" fill={tint} opacity="0.9" />
+          )}
+          <text
+            x="28"
+            y="27"
+            textAnchor="middle"
+            fill={t.accent ? tint : "#6E6E76"}
+            fontSize="9"
+            fontFamily="ui-monospace, monospace"
+            fontWeight="500"
+            letterSpacing="0.05em"
+          >
+            {t.label}
+          </text>
+        </g>
+      ))}
     </g>
   );
 }

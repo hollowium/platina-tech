@@ -53,7 +53,7 @@ export function HomeHero() {
           className="bb-reveal bb-text-body-lg mt-6"
           style={{ transitionDelay: "160ms", maxWidth: "54ch", color: "var(--bb-text-secondary)" }}
         >
-          BlackBee is a small, technical studio for founders and operators who need a real website, a working chatbot, or a workflow that stops breaking. We scope it, build it, and hand you the keys.
+          BlackBee is a small studio. We build websites, AI chatbots, automations, and the rest of the software stack — and we take on other IT work when the fit is right. We scope it, build it, and hand you the keys.
         </p>
 
         <div
@@ -77,7 +77,7 @@ export function HomeHero() {
           style={{ transitionDelay: "320ms", gap: "0.5rem 1.5rem" }}
           ref={useReveal<HTMLDivElement>()}
         >
-          {["Hand-written code", "AI chatbots on your docs", "Automations with audit trails", "30-day post-launch support"].map(
+          {["Hand-written code", "AI chatbots on your docs", "Automations with audit trails", "3 months post-launch support", "Other IT work welcome"].map(
             (t, i) => (
               <span
                 key={t}

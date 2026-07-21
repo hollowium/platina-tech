@@ -9,7 +9,8 @@ export type ServiceSlug =
   | "website-design"
   | "ai-chatbot"
   | "business-automation"
-  | "blog-automation";
+  | "blog-automation"
+  | "all-it-solutions";
 
 export interface Service {
   slug: ServiceSlug;
@@ -25,7 +26,9 @@ export interface Service {
   included: string[]; // 4 bullets — what's included
   outcome: string; // 1-sentence outcome
   // Visual theme for abstract SVG hero per service
-  visualTheme: "browser" | "network" | "pipeline" | "feed";
+  visualTheme: "browser" | "network" | "pipeline" | "feed" | "stack";
+  // Marks this service as the catch-all (rendered differently in the grid)
+  isCatchAll?: boolean;
 }
 
 export const SERVICES: Service[] = [
@@ -47,7 +50,7 @@ export const SERVICES: Service[] = [
       "CMS handoff or markdown content model so your team can ship pages without us",
     ],
     outcome:
-      "A site that loads in under two seconds on a mid-range phone and ranks without a fight.",
+      "A fast site you own, that runs on any host, and that your team can update.",
     visualTheme: "browser",
   },
   {
@@ -113,16 +116,44 @@ export const SERVICES: Service[] = [
       "A blog that publishes on a real schedule, with a human editor in the loop on every post.",
     visualTheme: "feed",
   },
+  {
+    slug: "all-it-solutions",
+    order: 5,
+    name: "All IT Solutions & Software Work",
+    shortName: "All IT",
+    tagline: "If it runs on a computer, we can probably build it.",
+    cardHeadline: "All IT Solutions & Software",
+    cardBody:
+      "The four services above are what we ship most. We also take on other software and IT work — internal tools, integrations, migrations, devops, scripts, the odd one-off.",
+    intro:
+      "The four services above are what we ship most often. We also take on other software and IT work when the fit is right — internal tools, third-party integrations, platform migrations, devops setup, one-off scripts, and the rest of the long tail. If you have a problem that needs code and you do not know who to hand it to, that is the work.",
+    included: [
+      "Internal tools and dashboards wired to your real data sources",
+      "Third-party integrations and API glue between systems that do not talk to each other",
+      "Platform migrations, devops setup, CI/CD, and infrastructure that you own",
+      "One-off scripts, audits, and the odd job that does not fit a category",
+    ],
+    outcome:
+      "A clear answer on whether we can help, and a written scope if we can.",
+    visualTheme: "stack",
+    isCatchAll: true,
+  },
 ];
 
 // ---------------------------------------------------------------------------
-// Trust strip stats (Section 5.2.3) — plausible, moderate, non-outlandish.
+// Trust strip stats — honest. Only things we can stand behind.
+// 15 real projects. The rest describe how we work, not invented metrics.
 // ---------------------------------------------------------------------------
-export const TRUST_STATS: { value: number; suffix: string; label: string }[] = [
-  { value: 40, suffix: "+", label: "Projects shipped" },
-  { value: 12, suffix: "", label: "Industries served" },
-  { value: 4, suffix: " wks", label: "Avg. turnaround" },
-  { value: 98, suffix: "%", label: "On-time delivery" },
+export const TRUST_STATS: {
+  value: number;
+  suffix: string;
+  label: string;
+  displayValue?: string;
+}[] = [
+  { value: 15, suffix: "", label: "Projects shipped" },
+  { value: 4, suffix: "+", label: "Service lines" },
+  { value: 3, suffix: " mo", label: "Post-launch support" },
+  { value: 1, suffix: " team", label: "You work with", displayValue: "One" },
 ];
 
 // ---------------------------------------------------------------------------
@@ -155,7 +186,7 @@ export const PROCESS_STEPS: {
     step: "04",
     title: "Launch & Support",
     body:
-      "We deploy, document, and stay on for 30 days of fixes. You own everything we built — code, keys, and runbooks.",
+      "We deploy, document, and stay on for three months of fixes. You own everything we built — code, keys, and runbooks.",
   },
 ];
 
@@ -184,7 +215,38 @@ export const VALUE_PROPS: {
 ];
 
 // ---------------------------------------------------------------------------
-// Case studies (Section 8) — 4 realistic, industry-grounded. Each service is
+// FAQ — short, honest answers to the questions we actually get asked.
+// ---------------------------------------------------------------------------
+export const FAQS: { q: string; a: string }[] = [
+  {
+    q: "What does a typical engagement cost?",
+    a: "It depends on scope. A marketing site, a chatbot integration, and an automation pipeline are very different sizes of work. We send a written scope and a price before any work starts — if it is not a fit, there is no obligation.",
+  },
+  {
+    q: "How long does a project take?",
+    a: "A marketing site is usually a few weeks. A chatbot integration or automation is usually one to three weeks. Blog automation setup is one to two weeks. We give you a real timeline in the scope, not a generic estimate.",
+  },
+  {
+    q: "Do you work outside the four named services?",
+    a: "Yes. The four services above are what we ship most often, but we take on other software and IT work when the fit is right — internal tools, integrations, migrations, devops, scripts, the odd one-off. If you are not sure, send us a note.",
+  },
+  {
+    q: "Who actually does the work?",
+    a: "The people you talk to. No account manager layer, no handoff to a junior after the scope is signed. The person who scopes the build ships it.",
+  },
+  {
+    q: "What happens after launch?",
+    a: "Three months of post-launch support is part of every engagement, not an upsell. We fix the small things only real traffic surfaces, document everything, and hand over the keys.",
+  },
+  {
+    q: "Do we own the code?",
+    a: "Yes. Code, content, accounts, and keys live in your name. If we disappear tomorrow, your site, bot, and automations keep running without a call to us.",
+  },
+];
+
+
+// ---------------------------------------------------------------------------
+// Case studies — 4 representative engagements. Each service is
 // the hero of at least one. No fabricated real company names. No named
 // testimonials. Numbers kept believable for the business size described.
 // ---------------------------------------------------------------------------
@@ -345,11 +407,11 @@ export const FEATURED_CASE_STUDY_SLUGS = [
 // ---------------------------------------------------------------------------
 export const ABOUT = {
   mission:
-    "We build the websites, bots, and automations that growing businesses need — and then we hand over the keys.",
+    "Websites, bots, automations, and the rest of the software stack — built by a small team that ships.",
   foundingStory:
-    "BlackBee started the way most studios do: a few too many conversations with founders who had been burned by an agency that disappeared after launch, or a freelancer who stopped replying. We built the studio we wished those founders had hired. Small on purpose, technical by default, and honest about what we can and cannot do. We picked four service lines — websites, AI chatbots, business automations, and blog automation — because they are the four things almost every growing business needs and almost no growing business has the in-house team to build. We do not sell strategy decks. We do not subcontract the work to someone you never meet. The person who scopes the project writes the code, ships it, and stays on for the first 30 days after launch. That is the whole model.",
+    "BlackBee is a small studio. We build websites, AI chatbots, business automations, and blog systems — and we take on other software work when the fit is right. We started because the founders we kept talking to wanted one team they could hand a problem to, not a roster of specialists they had to coordinate. We are not a big agency and we are not a freelancer. We scope the work, write the code, ship it, and stay on after launch. Three months of post-launch support is part of every engagement, not an upsell. You own the code, the accounts, and the keys when we are done.",
   approach:
-    "Every engagement starts with a written scope, not a vibe. We map the problem, lock the structure, then build in small reviewable slices so you see real progress every week. We use the smallest stack that solves the problem — hand-written code over frameworks, owned infrastructure over rented platforms, and a runbook over heroics. The goal is a system you understand, not a black box you depend on us to maintain.",
+    "Every engagement starts with a written scope. We map the problem, lock the structure, then build in small reviewable slices so you see real progress every week. We use the smallest stack that solves the problem and leave you with a runbook, not a black box. If something is a bad fit, we say so before we start.",
   values: [
     {
       title: "Ship over perfect",
@@ -369,19 +431,19 @@ export const ABOUT = {
   ] as { title: string; body: string }[],
   differentiators: [
     {
-      title: "No account manager layer",
+      title: "Talk to the people doing the work",
       body:
-        "You talk to the people doing the work. Decisions get made in the call, not routed through three people for sign-off.",
+        "No account manager layer. Decisions get made in the call, not routed through three people for sign-off.",
     },
     {
-      title: "Fixed-scope, fixed-price",
+      title: "Three months of post-launch support",
       body:
-        "We scope tightly and price up front. If the scope changes, we say so before we build — not on the invoice at the end.",
+        "Launch is not the finish line. We stay on for three months to fix the small things only real traffic surfaces.",
     },
     {
-      title: "30 days of post-launch support",
+      title: "You own everything",
       body:
-        "Launch is not the finish line. We stay on for 30 days to fix the small things only real traffic surfaces.",
+        "Code, content, accounts, and keys live in your name. If we disappear tomorrow, your site, bot, and automations keep running without a call to us.",
     },
   ],
   roles: [
@@ -408,20 +470,22 @@ export const ABOUT = {
 // ---------------------------------------------------------------------------
 export const CONTACT = {
   intro:
-    "Tell us what you are trying to build. We reply to every serious inquiry within one business day with a written scope or a clear no.",
-  email: "hello@blackbee.solutions",
-  location: "Remote-first · working across US and EU time zones",
+    "Tell us what you are trying to build. We read every inquiry and reply with a written scope or a straight answer.",
+  // Placeholders — replace with real details before launch.
+  email: "you@blackbee.example",
+  phone: "+1 (555) 000-0000",
   serviceOptions: [
     "Website Design & Development",
     "AI Chatbot Integration",
     "Business Process Automations",
     "Blog Automation for Startups",
+    "Other software / IT work",
     "Not sure yet — help me figure it out",
   ] as const,
   expectations: [
-    "We reply within one business day with a short written note, not a calendar link.",
-    "If it is a fit, you get a fixed scope and a fixed price before any work starts.",
-    "If it is not a fit, we say so directly and point you at someone who can help.",
+    "We read every serious inquiry and reply with a short written note.",
+    "If it is a fit, you get a written scope before any work starts.",
+    "If it is not a fit, we say so directly.",
   ],
 };
 
@@ -448,7 +512,7 @@ export type PageName =
 // Footer (Section 7)
 // ---------------------------------------------------------------------------
 export const FOOTER = {
-  tagline: "Websites, bots, and automations that ship.",
+  tagline: "Websites, bots, automations, and the rest of the stack.",
   navGroups: [
     {
       title: "Services",
@@ -457,6 +521,7 @@ export const FOOTER = {
         { label: "AI Chatbot Integration", target: { page: "services" as PageName, anchor: "ai-chatbot" } },
         { label: "Business Process Automations", target: { page: "services" as PageName, anchor: "business-automation" } },
         { label: "Blog Automation for Startups", target: { page: "services" as PageName, anchor: "blog-automation" } },
+        { label: "All IT Solutions", target: { page: "services" as PageName, anchor: "all-it-solutions" } },
       ],
     },
     {
@@ -477,10 +542,10 @@ export const FOOTER = {
   ],
   legalStub:
     "Privacy Policy and Terms are placeholder pages. They need review by your counsel before launch — do not ship as-is.",
+  // Placeholders — replace with real profiles before launch.
   socials: [
-    { label: "LinkedIn", href: "#" },
-    { label: "X", href: "#" },
-    { label: "GitHub", href: "#" },
+    { label: "LinkedIn", href: "#", placeholder: true },
+    { label: "X", href: "#", placeholder: true },
   ],
 };
 

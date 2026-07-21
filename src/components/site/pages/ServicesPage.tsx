@@ -15,6 +15,7 @@ const SERVICE_TINTS: Record<string, string> = {
   "ai-chatbot": "#7DD3FC",
   "business-automation": "#3ECF8E",
   "blog-automation": "#FFD666",
+  "all-it-solutions": "#FFC93C",
 };
 
 export function ServicesPage() {
@@ -73,8 +74,8 @@ export function ServicesPage() {
           <SectionHeading
             eyebrow="Services"
             accentEyebrow
-            title="Four things, done well."
-            subtitle="Each service is a real engagement with a written scope, a fixed price, and a 30-day support window. Pick the one you need — or tell us you are not sure and we will help you decide."
+            title="Four named services. Plus everything else."
+            subtitle="Each engagement starts with a written scope and ships with three months of post-launch support. Pick the one that fits — or tell us you are not sure and we will point you at the right one."
           />
         </div>
       </section>

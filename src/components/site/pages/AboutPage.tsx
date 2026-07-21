@@ -113,7 +113,7 @@ export function AboutPage() {
                 Want to talk?
               </h2>
               <p className="bb-text-body-lg mt-3" style={{ color: "var(--bb-text-secondary)", maxWidth: "48ch" }}>
-                We reply within one business day. No sales call required to get a real answer.
+                We read every inquiry and reply with a real answer. No sales call required.
               </p>
             </div>
             <BBButton variant="primary" size="lg" onClick={() => goContact()} magnetic>

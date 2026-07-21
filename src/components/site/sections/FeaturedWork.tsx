@@ -13,6 +13,7 @@ const SERVICE_LABELS: Record<string, string> = {
   "ai-chatbot": "Chatbot",
   "business-automation": "Automation",
   "blog-automation": "Blog Automation",
+  "all-it-solutions": "All IT",
 };
 
 export function FeaturedWork() {
@@ -27,8 +28,8 @@ export function FeaturedWork() {
           <SectionHeading
             eyebrow="Featured work"
             accentEyebrow
-            title="Real projects, grounded results."
-            subtitle="A few representative engagements. No fabricated company names, no inflated metrics — just the shape of the work and what changed because of it."
+            title="A few representative engagements."
+            subtitle="Clients are described by role and industry, not by name. Numbers are illustrative — the shape of the work, not an audited report."
           />
           <a
             href="#"

@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 
 export function CTABand({
   title = "Have a project in mind?",
-  body = "Tell us what you are trying to build. We reply to every serious inquiry within one business day — with a written scope or a clear no.",
+  body = "Tell us what you are trying to build. We read every serious inquiry and reply with a written scope or a straight answer.",
   ctaLabel = "Start a Project",
 }: {
   title?: string;

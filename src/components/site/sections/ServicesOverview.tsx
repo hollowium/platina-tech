@@ -6,17 +6,20 @@ import { AbstractVisual } from "@/components/site/ui/AbstractVisual";
 import { useReveal } from "@/hooks/site/use-reveal";
 import { useCardTilt } from "@/hooks/site/use-card-tilt";
 import { useRoute } from "@/lib/site/store";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 const SERVICE_TINTS: Record<string, string> = {
   "website-design": "#FFC93C",
   "ai-chatbot": "#7DD3FC",
   "business-automation": "#3ECF8E",
   "blog-automation": "#FFD666",
+  "all-it-solutions": "#FFC93C",
 };
 
 export function ServicesOverview() {
   const go = useRoute((s) => s.go);
+  const named = SERVICES.filter((s) => !s.isCatchAll);
+  const catchAll = SERVICES.find((s) => s.isCatchAll);
 
   return (
     <section className="bb-section" aria-labelledby="services-overview-heading">
@@ -24,12 +27,12 @@ export function ServicesOverview() {
         <SectionHeading
           eyebrow="What we do"
           accentEyebrow
-          title="Four service lines. One small studio."
-          subtitle="We picked the four things almost every growing business needs and almost no growing business has the in-house team to build. We do them well, and we hand over the keys."
+          title="Four named services. One catch-all for everything else."
+          subtitle="These four are what we ship most often. If your problem does not fit one of them, we probably still take it on — see the last card."
         />
 
         <div className="mt-12 grid gap-6 md:grid-cols-2" style={{ marginTop: "clamp(2.5rem, 5vw, 3.5rem)" }}>
-          {SERVICES.map((service, i) => (
+          {named.map((service, i) => (
             <ServiceCard
               key={service.slug}
               service={service}
@@ -38,6 +41,16 @@ export function ServicesOverview() {
             />
           ))}
         </div>
+
+        {catchAll && (
+          <div className="mt-6" style={{ marginTop: "1.5rem" }}>
+            <CatchAllCard
+              service={catchAll}
+              index={named.length}
+              onClick={() => go("services", { anchor: catchAll.slug })}
+            />
+          </div>
+        )}
       </div>
     </section>
   );
@@ -133,6 +146,75 @@ function ServiceCard({
   );
 }
 
+function CatchAllCard({
+  service,
+  index,
+  onClick,
+}: {
+  service: (typeof SERVICES)[number];
+  index: number;
+  onClick: () => void;
+}) {
+  const ref = useReveal<HTMLDivElement>();
+  const tiltRef = useCardTilt<HTMLDivElement>({ max: 2 });
+
+  return (
+    <div ref={ref} className="bb-reveal" style={{ transitionDelay: `${index * 70}ms` }}>
+      <div
+        ref={tiltRef}
+        onClick={onClick}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onClick();
+          }
+        }}
+        tabIndex={0}
+        role="link"
+        aria-label={`Learn more about ${service.name}`}
+        className="bb-card group relative overflow-hidden cursor-pointer"
+        style={{ transformStyle: "preserve-3d" }}
+      >
+        {/* Accent left rail to mark the catch-all as different */}
+        <div
+          className="absolute left-0 top-0 bottom-0 w-1"
+          style={{ background: "var(--bb-accent)" }}
+          aria-hidden="true"
+        />
+        <div className="grid md:grid-cols-[1.2fr_1fr]">
+          <div className="p-6 md:p-8 flex flex-col" style={{ gap: "1rem" }}>
+            <div className="flex items-center" style={{ gap: "0.75rem" }}>
+              <span
+                className="bb-eyebrow bb-eyebrow--accent"
+                style={{
+                  fontFamily: "var(--font-mono), ui-monospace, monospace",
+                }}
+              >
+                + And everything else
+              </span>
+            </div>
+            <h3 className="bb-text-h3" style={{ color: "var(--bb-text-primary)" }}>
+              {service.cardHeadline}
+            </h3>
+            <p className="bb-text-body" style={{ color: "var(--bb-text-secondary)", maxWidth: "52ch" }}>
+              {service.cardBody}
+            </p>
+            <div className="mt-auto pt-4">
+              <span className="bb-link-arrow">
+                See what fits
+                <ArrowUpRight size={14} />
+              </span>
+            </div>
+          </div>
+          <div className="relative min-h-[180px] border-t md:border-t-0 md:border-l border-[var(--bb-border)]">
+            <AbstractVisual kind={service.visualTheme} tint={SERVICE_TINTS[service.slug]} label={`${service.name} abstract visual`} className="absolute inset-0 rounded-none border-0" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ServiceIcon({ slug, tint }: { slug: string; tint: string }) {
   const common = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: tint, strokeWidth: 1.75, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   switch (slug) {
@@ -170,6 +252,17 @@ function ServiceIcon({ slug, tint }: { slug: string; tint: string }) {
         <svg {...common} aria-hidden="true">
           <rect x="4" y="3" width="16" height="18" rx="2" />
           <path d="M8 8h8M8 12h8M8 16h5" />
+        </svg>
+      );
+    case "all-it-solutions":
+      return (
+        <svg {...common} aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          <circle cx="6.5" cy="6.5" r="1.2" fill={tint} />
+          <circle cx="17.5" cy="17.5" r="1.2" fill={tint} />
         </svg>
       );
     default:

@@ -10,6 +10,7 @@ import { WorkDetailPage } from "@/components/site/pages/WorkDetailPage";
 import { AboutPage } from "@/components/site/pages/AboutPage";
 import { ContactPage } from "@/components/site/pages/ContactPage";
 import { LegalPage } from "@/components/site/pages/LegalPage";
+import { ScrollUtils } from "@/components/site/ui/ScrollUtils";
 import { useRoute } from "@/lib/site/store";
 
 export function SiteShell() {
@@ -57,6 +58,7 @@ export function SiteShell() {
       className="flex min-h-screen flex-col"
       style={{ minHeight: "100dvh" }}
     >
+      <ScrollUtils />
       <Header />
       <main className="flex-1" id="main">
         {content}

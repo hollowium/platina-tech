@@ -1,14 +1,8 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
+# BlackBee Solutions — robots.txt
+# This is a single-page marketing site. Allow all crawlers full access.
 
 User-agent: *
 Allow: /
+
+# Sitemap (update the host before launch)
+Sitemap: https://blackbee.example/sitemap.xml

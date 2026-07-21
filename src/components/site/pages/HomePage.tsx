@@ -6,6 +6,7 @@ import { ServicesOverview } from "@/components/site/sections/ServicesOverview";
 import { HowWeWork } from "@/components/site/sections/HowWeWork";
 import { FeaturedWork } from "@/components/site/sections/FeaturedWork";
 import { WhyBlackBee } from "@/components/site/sections/WhyBlackBee";
+import { FaqSection } from "@/components/site/sections/FaqSection";
 import { CTABand } from "@/components/site/sections/CTABand";
 
 export function HomePage() {
@@ -17,6 +18,7 @@ export function HomePage() {
       <HowWeWork />
       <FeaturedWork />
       <WhyBlackBee />
+      <FaqSection />
       <CTABand />
     </>
   );

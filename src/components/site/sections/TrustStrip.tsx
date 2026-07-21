@@ -17,7 +17,12 @@ export function TrustStrip() {
               className="flex flex-col items-start justify-center px-5 py-8 md:px-8 md:py-10"
               style={{ gap: "0.5rem" }}
             >
-              <StatCallout value={stat.value} suffix={stat.suffix} label={stat.label} />
+              <StatCallout
+                value={stat.value}
+                suffix={stat.suffix}
+                label={stat.label}
+                displayValue={stat.displayValue}
+              />
             </div>
           ))}
         </div>

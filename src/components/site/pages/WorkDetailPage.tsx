@@ -14,6 +14,7 @@ const SERVICE_TINTS: Record<string, string> = {
   "ai-chatbot": "#7DD3FC",
   "business-automation": "#3ECF8E",
   "blog-automation": "#FFD666",
+  "all-it-solutions": "#FFC93C",
 };
 
 export function WorkDetailPage({ slug }: { slug: string }) {
