@@ -244,11 +244,111 @@ export const FAQS: { q: string; a: string }[] = [
   },
 ];
 
+// ---------------------------------------------------------------------------
+// Packages — starting points, not cages. Real scope + price is quoted per
+// engagement. These are honest ranges so you know roughly what to expect.
+// ---------------------------------------------------------------------------
+export interface Package {
+  slug: string;
+  name: string;
+  tagline: string;
+  priceFrom: string;
+  timeline: string;
+  best: string; // who it is best for
+  includes: string[];
+  popular?: boolean;
+}
+
+export const PACKAGES: Package[] = [
+  {
+    slug: "starter-site",
+    name: "Starter Site",
+    tagline: "A fast, real site you own.",
+    priceFrom: "$3k",
+    timeline: "2–3 weeks",
+    best: "Founders who need a real site up, not a Wix template.",
+    includes: [
+      "Up to 5 pages, hand-written HTML/CSS/JS",
+      "Responsive design tuned for mobile first",
+      "Contact form with backend + email handoff",
+      "Basic SEO meta + sitemap + robots.txt",
+      "3 months post-launch support",
+    ],
+  },
+  {
+    slug: "studio-site",
+    name: "Studio Site",
+    tagline: "Marketing site with the works.",
+    priceFrom: "$6k",
+    timeline: "4–6 weeks",
+    best: "Small teams that need a site that converts and a CMS they control.",
+    includes: [
+      "Up to 12 pages with a real content model",
+      "CMS handoff (Sanity / Payload / markdown)",
+      "Custom motion, scroll reveal, count-up stats",
+      "Analytics + performance tuning (Core Web Vitals)",
+      "3 months post-launch support",
+    ],
+    popular: true,
+  },
+  {
+    slug: "automation-sprint",
+    name: "Automation Sprint",
+    tagline: "Kill a manual workflow in two weeks.",
+    priceFrom: "$4k",
+    timeline: "1–3 weeks",
+    best: "Operators drowning in copy-paste between tools.",
+    includes: [
+      "Process audit + written scope first",
+      "Workflow built on your stack with error handling",
+      "Observability — every run logged, failures routed",
+      "Runbook + ownership handoff",
+      "3 months post-launch support",
+    ],
+  },
+  {
+    slug: "chatbot-integration",
+    name: "Chatbot Integration",
+    tagline: "A bot trained on your real docs.",
+    priceFrom: "$5k",
+    timeline: "2–4 weeks",
+    best: "Support or sales teams answering the same ten questions.",
+    includes: [
+      "Retrieval pipeline over your help center + docs",
+      "Guardrails + clean human handoff with transcript",
+      "Integration into site, Slack, or help desk",
+      "Weekly review of unresolved conversations",
+      "3 months post-launch support",
+    ],
+  },
+];
 
 // ---------------------------------------------------------------------------
-// Case studies — 4 representative engagements. Each service is
-// the hero of at least one. No fabricated real company names. No named
-// testimonials. Numbers kept believable for the business size described.
+// Engagement principles — short, honest rules of how we work.
+// ---------------------------------------------------------------------------
+export const ENGAGEMENT_PRINCIPLES: { title: string; body: string }[] = [
+  {
+    title: "Written scope before code",
+    body: "Every engagement starts with a written scope and a fixed price. No work begins until you sign off.",
+  },
+  {
+    title: "Ship in slices",
+    body: "You see real progress every week. No black-box silences, no surprise reveal at the end.",
+  },
+  {
+    title: "You own everything",
+    body: "Code, content, accounts, keys. We hand over the keys at launch — you are not locked in.",
+  },
+  {
+    title: "Three months support included",
+    body: "Post-launch support is part of the engagement, not an upsell. We fix what real traffic surfaces.",
+  },
+];
+
+
+// ---------------------------------------------------------------------------
+// Case studies — 4 representative engagements. No fabricated real company
+// names. No named testimonials. Numbers kept believable for the business size.
 // ---------------------------------------------------------------------------
 
 export interface CaseStudy {

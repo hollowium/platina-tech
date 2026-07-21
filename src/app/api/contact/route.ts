@@ -1,35 +1,15 @@
 import { NextResponse } from "next/server";
+import { db } from "@/lib/db";
 
 // ---------------------------------------------------------------------------
 // Contact form API endpoint
 //
-// This is a real backend route that validates the contact form payload and
-// (currently) stores it in memory. It is wired up so the frontend form does
-// a real network round-trip — no silent fake-success.
+// Validates the contact form payload, rate-limits per IP, and persists the
+// submission to SQLite via Prisma (see prisma/schema.prisma → ContactSubmission).
 //
-// TODO before launch: replace the in-memory log with a real destination:
-//   - persist to a database (Prisma is already installed — see /lib/db.ts),
-//   - or forward to an inbox / CRM / Formspree / Slack webhook,
-//   - or send an email via a transactional provider.
-//
-// For now, submissions are appended to an in-memory array and the array is
-// readable via GET (handy for QA). A server restart wipes them.
+// GET is gated behind a simple admin token (CONTACT_ADMIN_TOKEN env var) so the
+// submissions list is not publicly readable. Set the token in .env to enable.
 // ---------------------------------------------------------------------------
-
-export interface ContactSubmission {
-  id: string;
-  receivedAt: string;
-  name: string;
-  email: string;
-  company: string;
-  service: string;
-  message: string;
-  ip: string;
-  userAgent: string;
-}
-
-// In-memory store. Cleared on server restart. Swap for Prisma/db before launch.
-const submissions: ContactSubmission[] = [];
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -118,41 +98,77 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, errors }, { status: 422 });
   }
 
-  const submission: ContactSubmission = {
-    id: `cs_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`,
-    receivedAt: new Date().toISOString(),
-    name: (payload.name ?? "").trim(),
-    email: (payload.email ?? "").trim(),
-    company: (payload.company ?? "").trim(),
-    service: (payload.service ?? "").trim(),
-    message: (payload.message ?? "").trim(),
-    ip,
-    userAgent: req.headers.get("user-agent") ?? "unknown",
-  };
+  try {
+    const submission = await db.contactSubmission.create({
+      data: {
+        name: (payload.name ?? "").trim(),
+        email: (payload.email ?? "").trim(),
+        company: (payload.company ?? "").trim(),
+        service: (payload.service ?? "").trim(),
+        message: (payload.message ?? "").trim(),
+        ip,
+        userAgent: req.headers.get("user-agent") ?? "unknown",
+        status: "new",
+      },
+    });
 
-  submissions.push(submission);
-  // Keep the in-memory store bounded.
-  if (submissions.length > 500) submissions.shift();
+    console.log(`[contact] new submission ${submission.id} from ${submission.email} (${submission.service})`);
 
-  console.log(`[contact] new submission ${submission.id} from ${submission.email} (${submission.service})`);
-
-  return NextResponse.json(
-    {
-      ok: true,
-      id: submission.id,
-      message: "Thanks. We read every inquiry and reply with a written scope or a straight answer.",
-    },
-    { status: 201 }
-  );
+    return NextResponse.json(
+      {
+        ok: true,
+        id: submission.id,
+        message: "Thanks. We read every inquiry and reply with a written scope or a straight answer.",
+      },
+      { status: 201 }
+    );
+  } catch (err) {
+    console.error("[contact] failed to persist submission:", err);
+    return NextResponse.json(
+      { ok: false, error: "Could not save your message. Please try again or email us directly." },
+      { status: 500 }
+    );
+  }
 }
 
-// QA helper: list recent submissions. Disable in production or gate behind auth.
+// Admin: list recent submissions. Gated by CONTACT_ADMIN_TOKEN env var.
+// Usage: GET /api/contact?limit=20 with header `Authorization: Bearer <token>`
 export async function GET(req: Request) {
+  const adminToken = process.env.CONTACT_ADMIN_TOKEN;
+  if (!adminToken) {
+    return NextResponse.json(
+      { ok: false, error: "Admin access disabled. Set CONTACT_ADMIN_TOKEN to enable." },
+      { status: 403 }
+    );
+  }
+  const auth = req.headers.get("authorization") ?? "";
+  const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
+  if (token !== adminToken) {
+    return NextResponse.json({ ok: false, error: "Unauthorized." }, { status: 401 });
+  }
+
   const url = new URL(req.url);
   const limit = Math.min(parseInt(url.searchParams.get("limit") ?? "20", 10) || 20, 100);
-  return NextResponse.json({
-    ok: true,
-    count: submissions.length,
-    submissions: submissions.slice(-limit).reverse(),
+  const status = url.searchParams.get("status"); // optional filter
+
+  const where = status ? { status } : {};
+  const submissions = await db.contactSubmission.findMany({
+    where,
+    orderBy: { createdAt: "desc" },
+    take: limit,
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      company: true,
+      service: true,
+      message: true,
+      status: true,
+      ip: true,
+      userAgent: true,
+      createdAt: true,
+    },
   });
+
+  return NextResponse.json({ ok: true, count: submissions.length, submissions });
 }

@@ -30,3 +30,21 @@ model Post {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+// Contact form submissions from the BlackBee site.
+model ContactSubmission {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  company   String   @default("")
+  service   String
+  message   String
+  ip        String   @default("")
+  userAgent String   @default("")
+  status    String   @default("new") // new | read | replied | archived
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([email])
+  @@index([status])
+}
