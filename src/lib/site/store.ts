@@ -3,6 +3,9 @@
 import { create } from "zustand";
 import type { PageName, ServiceSlug } from "@/lib/site/content";
 
+// Re-export so consumers can import from either module.
+export type { PageName, ServiceSlug };
+
 export interface RouteState {
   page: PageName;
   // For work-detail pages

@@ -2,7 +2,8 @@
 
 import { forwardRef, type ReactNode, type MouseEventHandler } from "react";
 import { useMagnetic } from "@/hooks/site/use-magnetic";
-import { useRoute, type PageName } from "@/lib/site/store";
+import { useRoute } from "@/lib/site/store";
+import type { PageName } from "@/lib/site/content";
 
 type Variant = "primary" | "secondary" | "ghost";
 type Size = "sm" | "md" | "lg";
