@@ -74,8 +74,8 @@ export function ServicesPage() {
           <SectionHeading
             eyebrow="Services"
             accentEyebrow
-            title="Four named services. Plus everything else."
-            subtitle="Each engagement starts with a written scope and ships with three months of post-launch support. Pick the one that fits — or tell us you are not sure and we will point you at the right one."
+            title="Software, end to end."
+            subtitle="Four named services, plus everything else. Each engagement starts with a written scope and ships with three months of post-launch support."
           />
         </div>
       </section>

@@ -27,8 +27,8 @@ export function ServicesOverview() {
         <SectionHeading
           eyebrow="What we do"
           accentEyebrow
-          title="Four named services. One catch-all for everything else."
-          subtitle="These four are what we ship most often. If your problem does not fit one of them, we probably still take it on — see the last card."
+          title="Software, end to end."
+          subtitle="Four named services, plus everything else. We scope it, build it, ship it, and support it for three months."
         />
 
         <div className="mt-12 grid gap-6 md:grid-cols-2" style={{ marginTop: "clamp(2.5rem, 5vw, 3.5rem)" }}>

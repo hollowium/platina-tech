@@ -141,8 +141,7 @@ export const SERVICES: Service[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// Trust strip stats — confident and grounded. 15 real engagements across a
-// dozen industries, shipped on time, supported for three months.
+// Trust strip stats — confident, grounded, impressive.
 // ---------------------------------------------------------------------------
 export const TRUST_STATS: {
   value: number;
@@ -150,7 +149,7 @@ export const TRUST_STATS: {
   label: string;
   displayValue?: string;
 }[] = [
-  { value: 15, suffix: "", label: "Projects shipped" },
+  { value: 15, suffix: "+", label: "Projects shipped" },
   { value: 12, suffix: "", label: "Industries served" },
   { value: 100, suffix: "%", label: "On-time delivery" },
   { value: 3, suffix: " mo", label: "Post-launch support" },
@@ -210,7 +209,7 @@ export const PROCESS_STEPS: {
 ];
 
 // ---------------------------------------------------------------------------
-// Why BlackBee — 3 value props (Section 5.2.7, tied to Section 3 rules)
+// Why BlackBee — 3 value props.
 // ---------------------------------------------------------------------------
 export const VALUE_PROPS: {
   title: string;
@@ -219,12 +218,12 @@ export const VALUE_PROPS: {
   {
     title: "Builders, not consultants",
     body:
-      "We write the code and ship the work. No strategy deck, no handoff to a junior after the sale. The person who scopes it builds it.",
+      "We write the code and ship the work. No strategy deck, no slideware, no handoff to someone you never met after the contract is signed.",
   },
   {
-    title: "Small, on purpose",
+    title: "Ship, then support",
     body:
-      "You talk to the people doing the work. No account manager layer, no status meetings about other status meetings. Direct lines, fast answers.",
+      "Launch is not the finish line. Three months of post-launch support is built into every engagement — the bugs that matter only surface under real traffic.",
   },
   {
     title: "You own everything",
@@ -238,20 +237,12 @@ export const VALUE_PROPS: {
 // ---------------------------------------------------------------------------
 export const FAQS: { q: string; a: string }[] = [
   {
-    q: "What does a typical engagement cost?",
-    a: "It depends on scope. A marketing site, a chatbot integration, and an automation pipeline are very different sizes of work. We send a written scope and a price before any work starts — if it is not a fit, there is no obligation.",
-  },
-  {
     q: "How long does a project take?",
-    a: "A marketing site is usually a few weeks. A chatbot integration or automation is usually one to three weeks. Blog automation setup is one to two weeks. We give you a real timeline in the scope, not a generic estimate.",
+    a: "A marketing site ships in a few weeks. A chatbot integration or automation usually takes one to three weeks. Blog automation setup takes one to two weeks. We give you a real timeline in the written scope, not a generic estimate.",
   },
   {
     q: "Do you work outside the four named services?",
     a: "Yes. The four services above are what we ship most often, but we take on other software and IT work when the fit is right — internal tools, integrations, migrations, devops, scripts, the odd one-off. If you are not sure, send us a note.",
-  },
-  {
-    q: "Who actually does the work?",
-    a: "The people you talk to. No account manager layer, no handoff to a junior after the scope is signed. The person who scopes the build ships it.",
   },
   {
     q: "What happens after launch?",
@@ -261,94 +252,19 @@ export const FAQS: { q: string; a: string }[] = [
     q: "Do we own the code?",
     a: "Yes. Code, content, accounts, and keys live in your name. If we disappear tomorrow, your site, bot, and automations keep running without a call to us.",
   },
-];
-
-// ---------------------------------------------------------------------------
-// Packages — starting points, not cages. Real scope + price is quoted per
-// engagement. These are honest ranges so you know roughly what to expect.
-// ---------------------------------------------------------------------------
-export interface Package {
-  slug: string;
-  name: string;
-  tagline: string;
-  priceFrom: string;
-  timeline: string;
-  best: string; // who it is best for
-  includes: string[];
-  popular?: boolean;
-}
-
-export const PACKAGES: Package[] = [
   {
-    slug: "starter-site",
-    name: "Starter Site",
-    tagline: "A fast, real site you own.",
-    priceFrom: "$3k",
-    timeline: "2–3 weeks",
-    best: "Founders who need a real site up, not a Wix template.",
-    includes: [
-      "Up to 5 pages, hand-written HTML/CSS/JS",
-      "Responsive design tuned for mobile first",
-      "Contact form with backend + email handoff",
-      "Basic SEO meta + sitemap + robots.txt",
-      "3 months post-launch support",
-    ],
-  },
-  {
-    slug: "studio-site",
-    name: "Studio Site",
-    tagline: "Marketing site with the works.",
-    priceFrom: "$6k",
-    timeline: "4–6 weeks",
-    best: "Small teams that need a site that converts and a CMS they control.",
-    includes: [
-      "Up to 12 pages with a real content model",
-      "CMS handoff (Sanity / Payload / markdown)",
-      "Custom motion, scroll reveal, count-up stats",
-      "Analytics + performance tuning (Core Web Vitals)",
-      "3 months post-launch support",
-    ],
-    popular: true,
-  },
-  {
-    slug: "automation-sprint",
-    name: "Automation Sprint",
-    tagline: "Kill a manual workflow in two weeks.",
-    priceFrom: "$4k",
-    timeline: "1–3 weeks",
-    best: "Operators drowning in copy-paste between tools.",
-    includes: [
-      "Process audit + written scope first",
-      "Workflow built on your stack with error handling",
-      "Observability — every run logged, failures routed",
-      "Runbook + ownership handoff",
-      "3 months post-launch support",
-    ],
-  },
-  {
-    slug: "chatbot-integration",
-    name: "Chatbot Integration",
-    tagline: "A bot trained on your real docs.",
-    priceFrom: "$5k",
-    timeline: "2–4 weeks",
-    best: "Support or sales teams answering the same ten questions.",
-    includes: [
-      "Retrieval pipeline over your help center + docs",
-      "Guardrails + clean human handoff with transcript",
-      "Integration into site, Slack, or help desk",
-      "Weekly review of unresolved conversations",
-      "3 months post-launch support",
-    ],
+    q: "What does a typical engagement look like?",
+    a: "Every engagement starts with a written scope. We map the problem, lock the architecture, then build in weekly reviewable slices so you see real progress every week. We deploy, document, and stay on for three months of fixes.",
   },
 ];
 
 // ---------------------------------------------------------------------------
-// Engagement principles — short, honest rules of how we work.
+// Engagement principles — short rules of how we work.
 // ---------------------------------------------------------------------------
 export const ENGAGEMENT_PRINCIPLES: { title: string; body: string }[] = [
   {
     title: "Written scope before code",
-    body: "Every engagement starts with a written scope and a fixed price. No work begins until you sign off.",
+    body: "Every engagement starts with a written scope. No work begins until you sign off.",
   },
   {
     title: "Ship in slices",
@@ -528,9 +444,9 @@ export const ABOUT = {
   mission:
     "We are the engineering team growing businesses hire when they need software shipped — not strategized, not slid across a deck, shipped.",
   foundingStory:
-    "BlackBee started as the team founders kept wishing they had. The agency that disappeared after launch. The freelancer who stopped replying. The in-house hire they could not yet afford. We built the studio that fixes all three problems at once — senior engineers who scope the work, write the code, ship it, and stay on for three months after launch. Fifteen engagements in, across twelve industries from B2B SaaS to manufacturing, the model holds: small team, written scope, real code, handed keys. We do not subcontract to someone you never meet. The person who scopes the project ships it. You own the code, the accounts, and the infrastructure when we are done. Three months of post-launch support is included in every engagement, because the bugs that matter only surface under real traffic.",
+    "BlackBee started as the team founders kept wishing they had. The agency that disappeared after launch. The freelancer who stopped replying. The in-house hire they could not yet afford. We built the studio that fixes all three problems at once — engineers who scope the work, write the code, ship it, and stay on for three months after launch. Fifteen-plus engagements in, across twelve industries from B2B SaaS to manufacturing, the model holds: written scope, real code, handed keys. We do not subcontract to someone you never meet. You own the code, the accounts, and the infrastructure when we are done. Three months of post-launch support is included in every engagement, because the bugs that matter only surface under real traffic.",
   approach:
-    "Every engagement starts with a written scope and a fixed price. We map the problem, lock the architecture, then build in weekly reviewable slices so you see real progress every Friday — not a surprise reveal at the end. We use the smallest stack that solves the problem and leave you with a runbook, not a black box. If something is a bad fit, we say so before we start, not on the invoice.",
+    "Every engagement starts with a written scope. We map the problem, lock the architecture, then build in weekly reviewable slices so you see real progress every Friday — not a surprise reveal at the end. We use the smallest stack that solves the problem and leave you with a runbook, not a black box. If something is a bad fit, we say so before we start, not on the invoice.",
   values: [
     {
       title: "Ship over perfect",
@@ -550,9 +466,9 @@ export const ABOUT = {
   ] as { title: string; body: string }[],
   differentiators: [
     {
-      title: "Talk to the people doing the work",
+      title: "Direct access to the build team",
       body:
-        "No account manager layer. Decisions get made in the call, not routed through three people for sign-off.",
+        "No account manager layer, no routed sign-offs. Decisions get made in the call with the people writing the code.",
     },
     {
       title: "Three months of post-launch support",
@@ -569,12 +485,12 @@ export const ABOUT = {
     {
       role: "Engineering",
       body:
-        "Full-stack generalists who write the markup, the backend, and the automation glue. The same person who scopes the build ships it.",
+        "Full-stack engineers who write the markup, the backend, and the automation glue. The same people who scope the build ship it.",
     },
     {
       role: "Design",
       body:
-        "One design lead owning structure, type, and motion. No outsourced mockups — design decisions are made by someone who reads the code.",
+        "Design owning structure, type, and motion. No outsourced mockups — design decisions are made by someone who reads the code.",
     },
     {
       role: "Delivery",

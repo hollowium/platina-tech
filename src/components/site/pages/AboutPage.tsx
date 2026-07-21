@@ -78,8 +78,8 @@ export function AboutPage() {
         <div className="bb-container">
           <SectionHeading
             eyebrow="Who we are"
-            title="A small team, by design."
-            subtitle="You talk to the people doing the work. Here are the roles on every engagement — we do not fabricate individual bios or headshots."
+            title="The roles behind every engagement."
+            subtitle="Engineering, design, and delivery — the three disciplines on every BlackBee project. No fabricated bios, no stock headshots."
           />
           <div className="mt-12 grid gap-6 md:grid-cols-3" style={{ marginTop: "clamp(2.5rem, 5vw, 3.5rem)" }}>
             {ABOUT.roles.map((r, i) => (

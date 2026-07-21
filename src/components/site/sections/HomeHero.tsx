@@ -53,7 +53,7 @@ export function HomeHero() {
           className="bb-reveal bb-text-body-lg mt-6"
           style={{ transitionDelay: "160ms", maxWidth: "56ch", color: "var(--bb-text-secondary)" }}
         >
-          BlackBee is a small, senior engineering studio. We ship websites, AI chatbots, automations, and full software systems for founders and operators across 12 industries — and we stay on for three months after launch.
+          BlackBee is an engineering studio. We ship websites, AI chatbots, automations, and full software systems for founders and operators across 12 industries — and we stay on for three months after launch.
         </p>
 
         <div
