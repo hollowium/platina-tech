@@ -1,0 +1,423 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================================
+   BLACKBEE SOLUTIONS — DESIGN TOKENS (locked per master brief Section 4)
+   Dark-based, high-contrast, modern-technical. Single amber-gold accent.
+   ========================================================================== */
+
+@theme inline {
+  /* shadcn-compatible aliases (mapped to BlackBee tokens) */
+  --color-background: var(--bb-bg-base);
+  --color-foreground: var(--bb-text-primary);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-sidebar-ring: var(--bb-border-strong);
+  --color-sidebar-border: var(--bb-border);
+  --color-sidebar-accent-foreground: var(--bb-text-primary);
+  --color-sidebar-accent: var(--bb-bg-elevated-2);
+  --color-sidebar-primary-foreground: var(--bb-bg-base);
+  --color-sidebar-primary: var(--bb-accent);
+  --color-sidebar-foreground: var(--bb-text-primary);
+  --color-sidebar: var(--bb-bg-elevated);
+  --color-chart-5: var(--bb-accent);
+  --color-chart-4: var(--bb-success);
+  --color-chart-3: #7DD3FC;
+  --color-chart-2: #C4B5FD;
+  --color-chart-1: var(--bb-accent);
+  --color-ring: var(--bb-focus-ring);
+  --color-input: var(--bb-border);
+  --color-border: var(--bb-border);
+  --color-destructive: var(--bb-danger);
+  --color-accent-foreground: var(--bb-bg-base);
+  --color-accent: var(--bb-accent);
+  --color-muted-foreground: var(--bb-text-tertiary);
+  --color-muted: var(--bb-bg-elevated-2);
+  --color-secondary-foreground: var(--bb-text-primary);
+  --color-secondary: var(--bb-bg-elevated);
+  --color-primary-foreground: var(--bb-bg-base);
+  --color-primary: var(--bb-accent);
+  --color-popover-foreground: var(--bb-text-primary);
+  --color-popover: var(--bb-bg-elevated);
+  --color-card-foreground: var(--bb-text-primary);
+  --color-card: var(--bb-bg-elevated);
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+}
+
+:root {
+  /* ---- Brand color direction (Section 4.1) ---- */
+  --bb-bg-base:        #0A0A0C;   /* near-black base */
+  --bb-bg-elevated:    #131316;   /* card/panel surfaces */
+  --bb-bg-elevated-2:  #1B1B1F;   /* nested panels, hover states */
+  --bb-border:         #2A2A2F;   /* subtle hairline borders */
+  --bb-border-strong:  #3A3A42;
+
+  --bb-text-primary:   #F5F5F7;   /* near-white */
+  --bb-text-secondary: #A6A6AD;   /* muted gray body copy */
+  --bb-text-tertiary:  #6E6E76;   /* captions, meta */
+
+  --bb-accent:         #FFC93C;   /* amber-gold — the ONLY warm color, used sparingly */
+  --bb-accent-hover:   #FFD666;
+  --bb-accent-muted:   #4A3D1A;   /* accent tint for subtle backgrounds */
+
+  --bb-success:        #3ECF8E;
+  --bb-danger:         #FF5C5C;
+
+  --bb-focus-ring:     #7DD3FC;   /* distinct from accent, for a11y focus states only */
+
+  /* shadcn alias defaults (kept for compat with shadcn components) */
+  --radius: 0.75rem;
+
+  /* ---- Typography scale (Section 4.2) ---- */
+  --text-hero:    clamp(2.75rem, 5vw + 1rem, 4.5rem);
+  --text-h1:      clamp(2.25rem, 3vw + 1rem, 3rem);
+  --text-h2:      clamp(1.75rem, 2vw + 1rem, 2.25rem);
+  --text-h3:      1.5rem;
+  --text-h4:      1.25rem;
+  --text-body-lg: 1.125rem;
+  --text-body:    1rem;
+  --text-small:   0.875rem;
+  --text-caption: 0.75rem;
+
+  /* ---- Spacing (4px base, Section 4.3) ---- */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-8: 48px; --space-10: 64px;
+  --space-12: 96px; --space-16: 128px; --space-20: 160px;
+
+  /* ---- Radii (Section 4.4) ---- */
+  --radius-full: 999px;
+
+  /* ---- Shadows (Section 4.4) ---- */
+  --shadow-card:        0 2px 8px rgba(0,0,0,0.35), 0 0 0 1px var(--bb-border);
+  --shadow-hover:       0 8px 24px rgba(0,0,0,0.45), 0 0 0 1px var(--bb-border-strong);
+  --shadow-accent-glow: 0 0 32px rgba(255,201,60,0.18);
+
+  /* ---- Motion (Section 4.5) ---- */
+  --ease-confident: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Force the dark theme site-wide — BlackBee is a dark-only brand. */
+html {
+  color-scheme: dark;
+}
+
+html.dark, .dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: var(--bb-accent);
+  --primary-foreground: var(--bb-bg-base);
+  --secondary: var(--bb-bg-elevated);
+  --secondary-foreground: var(--bb-text-primary);
+  --muted: var(--bb-bg-elevated-2);
+  --muted-foreground: var(--bb-text-secondary);
+  --accent: var(--bb-bg-elevated-2);
+  --accent-foreground: var(--bb-text-primary);
+  --destructive: var(--bb-danger);
+  --border: var(--bb-border);
+  --input: var(--bb-border);
+  --ring: var(--bb-focus-ring);
+}
+
+@layer base {
+  * {
+    border-color: var(--bb-border);
+  }
+
+  html, body {
+    background-color: var(--bb-bg-base);
+    color: var(--bb-text-primary);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: var(--text-body);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  /* Selection */
+  ::selection {
+    background: rgba(255, 201, 60, 0.25);
+    color: var(--bb-text-primary);
+  }
+
+  /* Focus ring — distinct from accent per Section 4.1 */
+  :focus-visible {
+    outline: 2px solid var(--bb-focus-ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Headings use the display font */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    color: var(--bb-text-primary);
+    letter-spacing: -0.01em;
+  }
+  h1 { font-weight: 700; letter-spacing: -0.02em; }
+
+  /* Custom scrollbar — dark, subtle */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bb-bg-base); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--bb-border-strong);
+    border-radius: var(--radius-full);
+    border: 2px solid var(--bb-bg-base);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #4a4a52; }
+}
+
+/* ============================================================================
+   BlackBee component utilities
+   ========================================================================== */
+
+@layer components {
+  /* Eyebrow / caption label — uppercase mono caption per Section 4.2 */
+  .bb-eyebrow {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: var(--text-caption);
+    line-height: 1.4;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bb-text-tertiary);
+    font-weight: 500;
+  }
+  .bb-eyebrow--accent { color: var(--bb-accent); }
+
+  /* Display heading helpers */
+  .bb-text-hero {
+    font-family: var(--font-display), var(--font-inter), sans-serif;
+    font-size: var(--text-hero);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  .bb-text-h1 {
+    font-family: var(--font-display), var(--font-inter), sans-serif;
+    font-size: var(--text-h1);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+  }
+  .bb-text-h2 {
+    font-family: var(--font-display), var(--font-inter), sans-serif;
+    font-size: var(--text-h2);
+    line-height: 1.15;
+    font-weight: 600;
+  }
+  .bb-text-h3 {
+    font-family: var(--font-display), var(--font-inter), sans-serif;
+    font-size: var(--text-h3);
+    line-height: 1.25;
+    font-weight: 600;
+  }
+  .bb-text-h4 {
+    font-family: var(--font-display), var(--font-inter), sans-serif;
+    font-size: var(--text-h4);
+    line-height: 1.3;
+    font-weight: 600;
+  }
+  .bb-text-body-lg { font-size: var(--text-body-lg); line-height: 1.6; color: var(--bb-text-secondary); }
+  .bb-text-body    { font-size: var(--text-body);    line-height: 1.65; color: var(--bb-text-secondary); }
+  .bb-text-small   { font-size: var(--text-small);   line-height: 1.5;  color: var(--bb-text-secondary); }
+  .bb-text-caption { font-size: var(--text-caption); line-height: 1.4;  color: var(--bb-text-tertiary); }
+  .bb-text-mono    { font-family: var(--font-mono), ui-monospace, monospace; }
+
+  /* Buttons (Section 6) */
+  .bb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--font-inter), sans-serif;
+    font-weight: 600;
+    font-size: var(--text-small);
+    letter-spacing: 0.01em;
+    line-height: 1;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 180ms var(--ease-confident), background-color 180ms var(--ease-confident), border-color 180ms var(--ease-confident), box-shadow 180ms var(--ease-confident), color 180ms var(--ease-confident);
+    text-decoration: none;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .bb-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .bb-btn--primary {
+    background: var(--bb-accent);
+    color: var(--bb-bg-base);
+    border-color: var(--bb-accent);
+  }
+  .bb-btn--primary:hover:not(:disabled) {
+    background: var(--bb-accent-hover);
+    border-color: var(--bb-accent-hover);
+    box-shadow: var(--shadow-accent-glow);
+  }
+  .bb-btn--secondary {
+    background: transparent;
+    color: var(--bb-text-primary);
+    border-color: var(--bb-border-strong);
+  }
+  .bb-btn--secondary:hover:not(:disabled) {
+    background: var(--bb-bg-elevated);
+    border-color: var(--bb-text-tertiary);
+  }
+  .bb-btn--ghost {
+    background: transparent;
+    color: var(--bb-text-primary);
+    border-color: transparent;
+    padding: 0.5rem 0.25rem;
+  }
+  .bb-btn--ghost:hover:not(:disabled) {
+    color: var(--bb-accent);
+  }
+  .bb-btn--sm { padding: 0.5rem 0.875rem; font-size: var(--text-caption); }
+  .bb-btn--lg { padding: 0.95rem 1.6rem; font-size: var(--text-body); }
+
+  /* Card (Section 6) */
+  .bb-card {
+    background: var(--bb-bg-elevated);
+    border: 1px solid var(--bb-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    transition: transform 280ms var(--ease-confident), box-shadow 280ms var(--ease-confident), border-color 280ms var(--ease-confident);
+  }
+  .bb-card:hover {
+    box-shadow: var(--shadow-hover);
+    border-color: var(--bb-border-strong);
+  }
+
+  /* Hairline divider */
+  .bb-hairline { border-top: 1px solid var(--bb-border); }
+
+  /* Hex grid background texture — hero only (Section 4.6) */
+  .bb-hex-grid {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    background-position: -1px -1px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 35%, #000 0%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 35%, #000 0%, transparent 75%);
+  }
+
+  /* Sticky header blur backdrop */
+  .bb-header-blur {
+    background: rgba(10, 10, 12, 0.72);
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid var(--bb-border);
+  }
+
+  /* Active nav underline */
+  .bb-nav-link {
+    position: relative;
+    color: var(--bb-text-secondary);
+    font-size: var(--text-small);
+    font-weight: 500;
+    padding: 0.4rem 0;
+    transition: color 180ms var(--ease-confident);
+  }
+  .bb-nav-link:hover { color: var(--bb-text-primary); }
+  .bb-nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -2px;
+    height: 2px; width: 0;
+    background: var(--bb-accent);
+    transition: width 220ms var(--ease-confident);
+  }
+  .bb-nav-link:hover::after { width: 100%; }
+  .bb-nav-link.is-active { color: var(--bb-text-primary); }
+  .bb-nav-link.is-active::after { width: 100%; }
+
+  /* Reveal-on-scroll base state (set by JS observer) */
+  .bb-reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 600ms var(--ease-confident), transform 600ms var(--ease-confident);
+    will-change: opacity, transform;
+  }
+  .bb-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Link with arrow */
+  .bb-link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--bb-text-primary);
+    font-weight: 500;
+    font-size: var(--text-small);
+    text-decoration: none;
+    transition: color 180ms var(--ease-confident), gap 180ms var(--ease-confident);
+  }
+  .bb-link-arrow:hover { color: var(--bb-accent); gap: 0.6rem; }
+  .bb-link-arrow svg { transition: transform 220ms var(--ease-confident); }
+  .bb-link-arrow:hover svg { transform: translateX(2px); }
+
+  /* Section vertical rhythm (Section 4.3) */
+  .bb-section {
+    padding-top: clamp(64px, 12vw, 128px);
+    padding-bottom: clamp(64px, 12vw, 128px);
+  }
+  .bb-section--tight {
+    padding-top: clamp(48px, 8vw, 96px);
+    padding-bottom: clamp(48px, 8vw, 96px);
+  }
+
+  /* Container */
+  .bb-container {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2rem);
+  }
+  .bb-container--narrow { max-width: 880px; }
+  .bb-container--wide   { max-width: 1320px; }
+}
+
+/* ============================================================================
+   Motion preferences (Section 4.5 / 4.7)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .bb-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Smooth-scroll for in-page anchors, with offset for sticky header */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; scroll-padding-top: 96px; }
+}

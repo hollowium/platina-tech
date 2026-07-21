@@ -1,0 +1,23 @@
+"use client";
+
+import { HomeHero } from "@/components/site/sections/HomeHero";
+import { TrustStrip } from "@/components/site/sections/TrustStrip";
+import { ServicesOverview } from "@/components/site/sections/ServicesOverview";
+import { HowWeWork } from "@/components/site/sections/HowWeWork";
+import { FeaturedWork } from "@/components/site/sections/FeaturedWork";
+import { WhyBlackBee } from "@/components/site/sections/WhyBlackBee";
+import { CTABand } from "@/components/site/sections/CTABand";
+
+export function HomePage() {
+  return (
+    <>
+      <HomeHero />
+      <TrustStrip />
+      <ServicesOverview />
+      <HowWeWork />
+      <FeaturedWork />
+      <WhyBlackBee />
+      <CTABand />
+    </>
+  );
+}
