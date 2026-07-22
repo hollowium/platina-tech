@@ -77,3 +77,4 @@ mini-services/
 
 # Skills directory
 /skills/
+*.tsbuildinfo
