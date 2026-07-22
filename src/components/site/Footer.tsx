@@ -26,23 +26,13 @@ export function Footer() {
                 <a
                   key={s.label}
                   href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="bb-text-small transition-colors hover:text-[var(--bb-accent)] inline-flex items-center"
                   style={{ color: "var(--bb-text-tertiary)", gap: "0.25rem" }}
                   aria-label={s.label}
                 >
                   {s.label}
-                  {"placeholder" in s && s.placeholder && (
-                    <span
-                      style={{
-                        color: "var(--bb-accent)",
-                        fontFamily: "var(--font-mono), ui-monospace, monospace",
-                        fontSize: "0.65rem",
-                      }}
-                      aria-hidden="true"
-                    >
-                      *
-                    </span>
-                  )}
                 </a>
               ))}
             </div>
@@ -79,7 +69,7 @@ export function Footer() {
         {/* Legal stub note + copyright */}
         <div className="mt-12 pt-6 border-t border-[var(--bb-border)] flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <p className="bb-text-caption" style={{ color: "var(--bb-text-tertiary)", maxWidth: "64ch" }}>
-            <span style={{ color: "var(--bb-accent)" }}>*</span> Contact details and socials are placeholders. Legal pages are stubs — both need real content before launch.
+            Legal pages are stubs — replace with real Privacy Policy and Terms reviewed by counsel before launch.
           </p>
           <p className="bb-text-caption" style={{ color: "var(--bb-text-tertiary)" }}>
             &copy; {year} BlackBee Solutions. All rights reserved.

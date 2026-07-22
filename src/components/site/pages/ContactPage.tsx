@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { CONTACT } from "@/lib/site/content";
 import { SectionHeading } from "@/components/site/ui/SectionHeading";
 import { useReveal } from "@/hooks/site/use-reveal";
-import { Check, AlertCircle, Loader2, ArrowRight, Mail, Phone } from "lucide-react";
+import { Check, AlertCircle, Loader2, ArrowRight, Mail, Phone, Linkedin, Twitter as XIcon } from "lucide-react";
 
 type FormState = {
   name: string;
@@ -165,21 +165,41 @@ function ContactInfo() {
           <Mail size={18} style={{ color: "var(--bb-accent)" }} />
           {CONTACT.email}
         </a>
-        <a
-          href={`tel:${CONTACT.phone.replace(/[^0-9+]/g, "")}`}
-          className="bb-text-body mt-4 inline-flex items-center transition-colors hover:text-[var(--bb-accent)]"
-          style={{ color: "var(--bb-text-secondary)", gap: "0.5rem" }}
-        >
-          <Phone size={16} style={{ color: "var(--bb-text-tertiary)" }} />
-          {CONTACT.phone}
-        </a>
-        <p
-          className="bb-text-caption mt-5 inline-flex items-start"
-          style={{ color: "var(--bb-text-tertiary)", gap: "0.4rem", fontFamily: "var(--font-mono), ui-monospace, monospace" }}
-        >
-          <span style={{ color: "var(--bb-accent)" }}>*</span>
-          Placeholders — replace with real details before launch.
-        </p>
+        <div className="mt-4 flex flex-col" style={{ gap: "0.5rem" }}>
+          {CONTACT.phones.map((phone) => (
+            <a
+              key={phone}
+              href={`tel:${phone}`}
+              className="bb-text-body inline-flex items-center transition-colors hover:text-[var(--bb-accent)]"
+              style={{ color: "var(--bb-text-secondary)", gap: "0.5rem" }}
+            >
+              <Phone size={16} style={{ color: "var(--bb-text-tertiary)" }} />
+              {phone}
+            </a>
+          ))}
+        </div>
+        <div className="mt-5 flex items-center" style={{ gap: "1rem" }}>
+          <a
+            href={CONTACT.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bb-text-small inline-flex items-center transition-colors hover:text-[var(--bb-accent)]"
+            style={{ color: "var(--bb-text-tertiary)", gap: "0.4rem" }}
+          >
+            <Linkedin size={15} />
+            LinkedIn
+          </a>
+          <a
+            href={CONTACT.x}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bb-text-small inline-flex items-center transition-colors hover:text-[var(--bb-accent)]"
+            style={{ color: "var(--bb-text-tertiary)", gap: "0.4rem" }}
+          >
+            <XIcon size={15} />
+            X
+          </a>
+        </div>
       </div>
 
       <div className="rounded-[var(--radius-md)] border border-[var(--bb-border)] bg-[var(--bb-bg-elevated)] p-6">

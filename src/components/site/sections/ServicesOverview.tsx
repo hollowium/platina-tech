@@ -5,6 +5,7 @@ import { SectionHeading } from "@/components/site/ui/SectionHeading";
 import { AbstractVisual } from "@/components/site/ui/AbstractVisual";
 import { useReveal } from "@/hooks/site/use-reveal";
 import { useCardTilt } from "@/hooks/site/use-card-tilt";
+import { useSpotlight } from "@/hooks/site/use-spotlight";
 import { useRoute } from "@/lib/site/store";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
@@ -67,6 +68,9 @@ function ServiceCard({
 }) {
   const ref = useReveal<HTMLDivElement>();
   const tiltRef = useCardTilt<HTMLDivElement>({ max: 4 });
+  const spotlightRef = useSpotlight<HTMLDivElement>({
+    color: `${SERVICE_TINTS[service.slug]}14`,
+  });
 
   return (
     <div
@@ -76,7 +80,7 @@ function ServiceCard({
     >
       <div
         ref={tiltRef}
-        className="bb-card group relative h-full overflow-hidden p-6 md:p-7 cursor-pointer"
+        className="bb-card group relative h-full overflow-hidden cursor-pointer"
         style={{ transformStyle: "preserve-3d" }}
         onClick={onClick}
         onKeyDown={(e) => {
@@ -89,6 +93,12 @@ function ServiceCard({
         role="link"
         aria-label={`Learn more about ${service.name}`}
       >
+        {/* Spotlight layer (cursor-following) — sits above card bg, below content */}
+        <div
+          ref={spotlightRef}
+          className="bb-spotlight absolute inset-0 rounded-[var(--radius-md)]"
+          aria-hidden="true"
+        />
         {/* Tinted glow on hover */}
         <div
           className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"

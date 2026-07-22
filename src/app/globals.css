@@ -395,6 +395,110 @@ html.dark, .dark {
   }
   .bb-container--narrow { max-width: 880px; }
   .bb-container--wide   { max-width: 1320px; }
+
+  /* Spotlight card — radial gradient follows cursor (driven by useSpotlight hook) */
+  .bb-spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+  .bb-spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      circle 280px at var(--spotlight-x, 50%) var(--spotlight-y, -100%),
+      var(--spotlight-color, rgba(255, 201, 60, 0.08)),
+      transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 320ms var(--ease-confident);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .bb-spotlight:hover::before {
+    opacity: 1;
+  }
+  .bb-spotlight > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Gradient border card — premium depth, used on featured cards */
+  .bb-gradient-border {
+    position: relative;
+    background: var(--bb-bg-elevated);
+    border-radius: var(--radius-md);
+  }
+  .bb-gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 201, 60, 0.4) 0%,
+      rgba(58, 58, 66, 0.6) 35%,
+      rgba(42, 42, 47, 0.3) 70%,
+      rgba(255, 201, 60, 0.15) 100%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Glass surface — for sticky bars + elevated panels */
+  .bb-glass {
+    background: rgba(19, 19, 22, 0.6);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid rgba(245, 245, 247, 0.06);
+  }
+
+  /* Marquee — slow, tasteful, paused on hover */
+  .bb-marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  }
+  .bb-marquee__track {
+    display: flex;
+    width: max-content;
+    animation: bb-marquee 40s linear infinite;
+  }
+  .bb-marquee:hover .bb-marquee__track {
+    animation-play-state: paused;
+  }
+  @keyframes bb-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Section eyebrow with leading dash — Linear-style */
+  .bb-eyebrow-dash::before {
+    content: "";
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--bb-accent);
+    vertical-align: middle;
+    margin-right: 0.625rem;
+  }
+
+  /* Text balance for headings — Apple uses this */
+  .bb-text-balance {
+    text-wrap: balance;
+  }
+
+  /* Hide native cursor on fine-pointer devices when custom cursor is active */
+  @media (pointer: fine) {
+    body.bb-custom-cursor,
+    body.bb-custom-cursor * {
+      cursor: none !important;
+    }
+  }
 }
 
 /* ============================================================================
@@ -410,6 +514,9 @@ html.dark, .dark {
   .bb-reveal {
     opacity: 1 !important;
     transform: none !important;
+  }
+  .bb-marquee__track {
+    animation: none !important;
   }
 }
 

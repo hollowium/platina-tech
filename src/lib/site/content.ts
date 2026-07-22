@@ -507,8 +507,10 @@ export const CONTACT = {
   intro:
     "Tell us what you are trying to build. We read every inquiry and reply with a written scope or a straight answer.",
   // Placeholders — replace with real details before launch.
-  email: "you@blackbee.example",
-  phone: "+1 (555) 000-0000",
+  email: "blackbeetechsolutions@gmail.com",
+  phones: ["7538823813", "6380669869"],
+  linkedin: "https://www.linkedin.com/in/blackbeetechsolutions",
+  x: "https://x.com/BlackBeeTechSol",
   serviceOptions: [
     "Website Design & Development",
     "AI Chatbot Integration",
@@ -577,10 +579,9 @@ export const FOOTER = {
   ],
   legalStub:
     "Privacy Policy and Terms are placeholder pages. They need review by your counsel before launch — do not ship as-is.",
-  // Placeholders — replace with real profiles before launch.
   socials: [
-    { label: "LinkedIn", href: "#", placeholder: true },
-    { label: "X", href: "#", placeholder: true },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/blackbeetechsolutions" },
+    { label: "X", href: "https://x.com/BlackBeeTechSol" },
   ],
 };
 

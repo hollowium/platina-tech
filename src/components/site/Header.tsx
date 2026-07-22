@@ -149,7 +149,7 @@ export function Header() {
               Start a Project
             </BBButton>
             <p className="bb-text-caption mt-4" style={{ textAlign: "center" }}>
-              you@blackbee.example <span style={{ color: "var(--bb-accent)" }}>*</span>
+              blackbeetechsolutions@gmail.com
             </p>
           </div>
         </nav>
