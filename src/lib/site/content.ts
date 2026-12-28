@@ -1,5 +1,5 @@
 // ============================================================================
-// BlackBee Solutions — Content & Data
+// Platina Tech — Content & Data
 // All final on-page copy per Section 3 (Voice & Messaging) and case studies
 // per Section 8 (Case Study Fabrication Rules). No banned words. No fabricated
 // real companies. No named testimonials with headshots.
@@ -35,106 +35,106 @@ export const SERVICES: Service[] = [
   {
     slug: "website-design",
     order: 1,
-    name: "Website Design & Development",
-    shortName: "Websites",
-    tagline: "Fast, grounded sites that earn the click.",
-    cardHeadline: "Website Design & Development",
+    name: "Management Software",
+    shortName: "Management Software",
+    tagline: "Production, stock, billing, staff, and customer records in one system.",
+    cardHeadline: "Management Software",
     cardBody:
-      "Marketing sites and product pages built to load fast and convert. We design the structure, write the markup, and ship the code.",
+      "Systems for industrial, enterprise, and small business operations, designed around your processes. Production, stock, billing, staff, and customer records in one place.",
     intro:
-      "We design and build marketing sites, landing pages, and product pages that load fast and read clearly. Every site is hand-written — no template, no page builder, no heavy framework. The result is a site you own, that runs on any host, and that a non-technical teammate can update.",
+      "We design and deliver management software for industrial, enterprise, and small business operations. Every system is structured around how your teams actually work — with role-based screens, exportable reports, and clear access control.",
     included: [
-      "Information architecture, copy structure, and responsive design from a real keyboard-first workflow",
-      "Hand-written HTML, CSS, and progressive JavaScript — no page builder, no surprise dependencies",
-      "Core web vitals tuned for fast first paint and low layout shift on real mobile networks",
-      "CMS handoff or markdown content model so your team can ship pages without us",
+      "Screens built around each operational role — floor, office, and management",
+      "Production, inventory, billing, staff, and customer records in one system",
+      "Exportable reports and live operational visibility without manual spreadsheets",
+      "Role-based access control and team onboarding included",
     ],
     outcome:
-      "A fast site you own, that runs on any host, and that your team can update.",
+      "A single operational system your team owns and uses every day.",
     visualTheme: "browser",
   },
   {
     slug: "ai-chatbot",
     order: 2,
-    name: "AI Chatbot Integration",
-    shortName: "AI Chatbots",
-    tagline: "Support and sales replies that don't sleep.",
-    cardHeadline: "AI Chatbot Integration",
+    name: "AI Solutions",
+    shortName: "AI Solutions",
+    tagline: "Assistants and models configured on your organisation's data.",
+    cardHeadline: "AI Solutions",
     cardBody:
-      "Chatbots trained on your docs, help center, and product catalog. They answer in seconds, hand off cleanly to a human, and log every conversation.",
+      "AI assistants and models configured on your own documents and operational data. They answer in seconds and hand over to a person when unsure.",
     intro:
-      "We connect a language model to your real knowledge base — help articles, product specs, past tickets — and tune it so it answers in your voice. The bot lives on your site, in your support tool, or inside your existing chat. When it is unsure, it routes to a human instead of guessing.",
+      "We configure AI assistants and models on your organisation's real documents, procedures, and data. They answer routine questions for customers or internal teams in seconds, and route uncertain cases to a person instead of guessing.",
     included: [
-      "Retrieval pipeline over your docs, help center, and product catalog with source citations",
-      "Guardrails for off-topic questions, PII handling, and clean human handoff with full transcript",
-      "Integration into your site, Slack, WhatsApp, or help desk — not a separate widget island",
-      "Weekly review of unresolved conversations so the bot improves instead of drifting",
+      "Configured directly on your organisation's files, manuals, and operational data",
+      "Clear guardrails and clean handoff to a human when confidence is low",
+      "Integration into your existing tools, internal portals, or customer channels",
+      "Team training and ongoing refinement after launch",
     ],
     outcome:
-      "First-response time measured in seconds, with the boring 70% of tickets handled without a person.",
+      "Routine questions handled in seconds, freeing staff for higher-value work.",
     visualTheme: "network",
   },
   {
     slug: "business-automation",
     order: 3,
-    name: "Business Process Automations",
-    shortName: "Automations",
-    tagline: "Remove the copy-paste tax from your team.",
-    cardHeadline: "Business Process Automations",
+    name: "Process Automation",
+    shortName: "Automation",
+    tagline: "Rule-based and AI-driven workflows for recurring tasks.",
+    cardHeadline: "Process Automation",
     cardBody:
-      "We connect the tools you already pay for and remove the manual glue work between them. Less typing, fewer mistakes, faster handoffs.",
+      "Rule-based and AI-driven workflows that eliminate repetitive manual steps. Invoices, reminders, data entry, and scheduled reports run reliably on their own.",
     intro:
-      "We map the repetitive work flowing between your tools — CRM, billing, inbox, spreadsheet, project tracker — and replace the manual steps with reliable automation. Each workflow is logged, testable, and owned by someone on your team. No black boxes, no zap that breaks at 2am with no owner.",
+      "We identify where your team is losing hours to repetitive manual work — copying data between tools, typing invoices from order notes, sending follow-ups — and replace those steps with reliable, auditable automation.",
     included: [
-      "Process audit to find the highest-friction manual work before any code is written",
-      "Workflows built on your stack with clear triggers, actions, and error handling",
-      "Observability — every run logged, every failure routed to a human, not silently dropped",
-      "Runbook and ownership handoff so the automation survives staff turnover",
+      "Workflows for invoicing, reminders, follow-ups, and scheduled reporting",
+      "Data moved cleanly between existing tools with validation and error handling",
+      "Audit trails so every automated run is logged and traceable",
+      "Clear documentation and ownership handoff to your team",
     ],
     outcome:
-      "Hours of weekly manual work removed, with a clear audit trail for every automated step.",
+      "Up to 3 hours saved per day on recurring operational tasks.",
     visualTheme: "pipeline",
   },
   {
     slug: "blog-automation",
     order: 4,
-    name: "Blog Automation for Startups",
-    shortName: "Blog Automation",
-    tagline: "A content engine that ships on schedule.",
-    cardHeadline: "Blog Automation for Startups",
+    name: "Custom Software",
+    shortName: "Custom Software",
+    tagline: "Tailored applications and software stacks built for your teams.",
+    cardHeadline: "Custom Software",
     cardBody:
-      "We build a content pipeline that researches, drafts, reviews, and publishes on a cadence you set. Your team edits, the system handles the rest.",
+      "Tailored web, desktop, and mobile applications built for the way your team already works. Connects cleanly to your existing tools.",
     intro:
-      "We set up a content pipeline that pulls from your briefs and existing knowledge, drafts posts in your voice, and routes each draft to a human editor before publish. The pipeline handles research, internal linking, image sourcing, and scheduling. You stay in control of what ships — the system handles the repetitive production work.",
+      "When off-the-shelf software forces your team into workarounds, we build custom applications tailored to your exact workflow. Every system is scoped in writing before development begins, with early working builds for your team to review.",
     included: [
-      "Topic research and brief generation grounded in your existing content and real search data",
-      "Drafting pipeline in your brand voice with a mandatory human edit gate before publish",
-      "Internal linking, meta, and image handling wired into your CMS",
-      "Publishing cadence and queue management so the blog ships even when the team is busy",
+      "Web, desktop, or mobile applications designed around your workflow",
+      "Clean integrations with your existing databases, ERPs, and third-party tools",
+      "Iterative delivery with early working software to guide refinements",
+      "Post-launch support, maintenance, and changes as your needs evolve",
     ],
     outcome:
-      "A blog that publishes on a real schedule, with a human editor in the loop on every post.",
+      "Software built for your business, owned by you, and supported after launch.",
     visualTheme: "feed",
   },
   {
     slug: "all-it-solutions",
     order: 5,
-    name: "All IT Solutions & Software Work",
-    shortName: "All IT",
-    tagline: "If it runs on a computer, we can probably build it.",
-    cardHeadline: "All IT Solutions & Software",
+    name: "Hardware & Deployment",
+    shortName: "Hardware",
+    tagline: "Selection and deployment of the hardware your software requires.",
+    cardHeadline: "Hardware & Deployment",
     cardBody:
-      "The four services above are what we ship most. We also take on other software and IT work — internal tools, integrations, migrations, devops, scripts, the odd one-off.",
+      "Selection, sourcing, installation, and configuration of the devices your software requires — so software and hardware work together from day one.",
     intro:
-      "The four services above are what we ship most often. We also take on other software and IT work when the fit is right — internal tools, third-party integrations, platform migrations, devops setup, one-off scripts, and the rest of the long tail. If you have a problem that needs code and you do not know who to hand it to, that is the work.",
+      "Software on the shop floor, warehouse, or office often depends on reliable hardware. We handle selection, sourcing, installation, and connection to your software stack so you have one accountable partner end to end.",
     included: [
-      "Internal tools and dashboards wired to your real data sources",
-      "Third-party integrations and API glue between systems that do not talk to each other",
-      "Platform migrations, devops setup, CI/CD, and infrastructure that you own",
-      "One-off scripts, audits, and the odd job that does not fit a category",
+      "Hardware selection and sourcing matched to your operational environment",
+      "On-site or guided installation and network configuration",
+      "Direct connection and testing with your management and automation software",
+      "Single-partner support for both software and supporting devices",
     ],
     outcome:
-      "A clear answer on whether we can help, and a written scope if we can.",
+      "One partner for software, AI, automation, and the hardware that runs it.",
     visualTheme: "stack",
     isCatchAll: true,
   },
@@ -149,10 +149,10 @@ export const TRUST_STATS: {
   label: string;
   displayValue?: string;
 }[] = [
-  { value: 15, suffix: "+", label: "Projects shipped" },
-  { value: 12, suffix: "", label: "Industries served" },
-  { value: 100, suffix: "%", label: "On-time delivery" },
-  { value: 3, suffix: " mo", label: "Post-launch support" },
+  { value: 26, suffix: "+", label: "Projects delivered" },
+  { value: 3, suffix: " hrs", label: "Saved per day" },
+  { value: 100, suffix: "%", label: "Written scope & pricing" },
+  { value: 1, suffix: "", label: "Partner for software, AI & hardware", displayValue: "One" },
 ];
 
 // ---------------------------------------------------------------------------
@@ -209,7 +209,7 @@ export const PROCESS_STEPS: {
 ];
 
 // ---------------------------------------------------------------------------
-// Why BlackBee — 3 value props.
+// Why Platina Tech — 3 value props.
 // ---------------------------------------------------------------------------
 export const VALUE_PROPS: {
   title: string;
@@ -444,7 +444,7 @@ export const ABOUT = {
   mission:
     "We are the engineering team growing businesses hire when they need software shipped — not strategized, not slid across a deck, shipped.",
   foundingStory:
-    "BlackBee started as the team founders kept wishing they had. The agency that disappeared after launch. The freelancer who stopped replying. The in-house hire they could not yet afford. We built the studio that fixes all three problems at once — engineers who scope the work, write the code, ship it, and stay on for three months after launch. Fifteen-plus engagements in, across twelve industries from B2B SaaS to manufacturing, the model holds: written scope, real code, handed keys. We do not subcontract to someone you never meet. You own the code, the accounts, and the infrastructure when we are done. Three months of post-launch support is included in every engagement, because the bugs that matter only surface under real traffic.",
+    "Platina Tech is a software company delivering management software, AI solutions, and process automation for industrial, enterprise, and small business clients, together with the supporting hardware. Our priority is returning valuable time to your teams by starting with the process that currently demands the most manual effort. Twenty-six-plus engagements in, the model holds: written scope and transparent pricing before development begins, early working software to guide refinements, and clear updates that require no technical background. We deploy the solution, train your team, and support you after launch.",
   approach:
     "Every engagement starts with a written scope. We map the problem, lock the architecture, then build in weekly reviewable slices so you see real progress every Friday — not a surprise reveal at the end. We use the smallest stack that solves the problem and leave you with a runbook, not a black box. If something is a bad fit, we say so before we start, not on the invoice.",
   values: [
@@ -505,23 +505,23 @@ export const ABOUT = {
 // ---------------------------------------------------------------------------
 export const CONTACT = {
   intro:
-    "Tell us what you are trying to build. We read every inquiry and reply with a written scope or a straight answer.",
+    "Tell us which process you would like to improve. We read every inquiry and reply with a written scope or a straight answer.",
   // Placeholders — replace with real details before launch.
-  email: "blackbeetechsolutions@gmail.com",
-  phones: ["7538823813", "6380669869"],
-  linkedin: "https://www.linkedin.com/in/blackbeetechsolutions",
-  x: "https://x.com/BlackBeeTechSol",
+  email: "hello@example.com",
+  phones: ["+00 00000 00000"],
+  linkedin: "https://www.linkedin.com",
+  x: "https://x.com",
   serviceOptions: [
-    "Website Design & Development",
-    "AI Chatbot Integration",
-    "Business Process Automations",
-    "Blog Automation for Startups",
-    "Other software / IT work",
+    "Management Software",
+    "AI Solutions",
+    "Process Automation",
+    "Custom Software",
+    "Hardware & Deployment",
     "Not sure yet — help me figure it out",
   ] as const,
   expectations: [
     "We read every serious inquiry and reply with a short written note.",
-    "If it is a fit, you get a written scope before any work starts.",
+    "If it is a fit, you get a written scope and price before any work starts.",
     "If it is not a fit, we say so directly.",
   ],
 };
@@ -549,16 +549,16 @@ export type PageName =
 // Footer (Section 7)
 // ---------------------------------------------------------------------------
 export const FOOTER = {
-  tagline: "Websites, bots, automations, and the rest of the stack.",
+  tagline: "Management software, AI solutions, automation, custom software, and hardware.",
   navGroups: [
     {
       title: "Services",
       links: [
-        { label: "Website Design & Development", target: { page: "services" as PageName, anchor: "website-design" } },
-        { label: "AI Chatbot Integration", target: { page: "services" as PageName, anchor: "ai-chatbot" } },
-        { label: "Business Process Automations", target: { page: "services" as PageName, anchor: "business-automation" } },
-        { label: "Blog Automation for Startups", target: { page: "services" as PageName, anchor: "blog-automation" } },
-        { label: "All IT Solutions", target: { page: "services" as PageName, anchor: "all-it-solutions" } },
+        { label: "Management Software", target: { page: "services" as PageName, anchor: "website-design" } },
+        { label: "AI Solutions", target: { page: "services" as PageName, anchor: "ai-chatbot" } },
+        { label: "Process Automation", target: { page: "services" as PageName, anchor: "business-automation" } },
+        { label: "Custom Software", target: { page: "services" as PageName, anchor: "blog-automation" } },
+        { label: "Hardware & Deployment", target: { page: "services" as PageName, anchor: "all-it-solutions" } },
       ],
     },
     {
@@ -580,8 +580,8 @@ export const FOOTER = {
   legalStub:
     "Privacy Policy and Terms are placeholder pages. They need review by your counsel before launch — do not ship as-is.",
   socials: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/blackbeetechsolutions" },
-    { label: "X", href: "https://x.com/BlackBeeTechSol" },
+    { label: "LinkedIn", href: "https://www.linkedin.com" },
+    { label: "X", href: "https://x.com" },
   ],
 };
 

@@ -24,36 +24,35 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const SITE_DESCRIPTION =
-  "BlackBee Solutions is a digital solutions studio building websites, AI chatbots, business automations, and blog automation for startups and growing businesses.";
+  "Platina Tech designs and delivers management software, AI solutions, process automation, custom software, and hardware for industrial, enterprise, and small business clients.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://blackbee.solutions"),
+  metadataBase: new URL("https://platina.tech"),
   title: {
-    default: "BlackBee Solutions — Digital Solutions Studio",
-    template: "%s · BlackBee Solutions",
+    default: "Platina Tech — Software, AI & Automation",
+    template: "%s · Platina Tech",
   },
   description: SITE_DESCRIPTION,
   keywords: [
-    "website design",
-    "website development",
-    "AI chatbot integration",
-    "business process automation",
-    "blog automation",
-    "digital studio",
-    "BlackBee Solutions",
+    "management software",
+    "AI solutions",
+    "process automation",
+    "custom software",
+    "hardware",
+    "Platina Tech",
   ],
-  authors: [{ name: "BlackBee Solutions" }],
+  authors: [{ name: "Platina Tech" }],
   openGraph: {
-    title: "BlackBee Solutions — Digital Solutions Studio",
+    title: "Platina Tech — Software, AI & Automation",
     description: SITE_DESCRIPTION,
-    url: "https://blackbee.solutions",
-    siteName: "BlackBee Solutions",
+    url: "https://platina.tech",
+    siteName: "Platina Tech",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "BlackBee Solutions — Digital Solutions Studio",
+    title: "Platina Tech — Software, AI & Automation",
     description: SITE_DESCRIPTION,
   },
   robots: { index: true, follow: true },

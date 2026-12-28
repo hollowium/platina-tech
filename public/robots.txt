@@ -1,8 +1,6 @@
-# BlackBee Solutions — robots.txt
-# This is a single-page marketing site. Allow all crawlers full access.
+# Platina Tech — robots.txt
 
 User-agent: *
 Allow: /
 
-# Sitemap (update the host before launch)
-Sitemap: https://blackbee.example/sitemap.xml
+Sitemap: https://platina.tech/sitemap.xml

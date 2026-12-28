@@ -4,16 +4,15 @@ import { CASE_STUDIES, FEATURED_CASE_STUDY_SLUGS } from "@/lib/site/content";
 import { SectionHeading } from "@/components/site/ui/SectionHeading";
 import { Badge } from "@/components/site/ui/Badge";
 import { useReveal } from "@/hooks/site/use-reveal";
-import { useCardTilt } from "@/hooks/site/use-card-tilt";
 import { useRoute } from "@/lib/site/store";
 import { ArrowUpRight } from "lucide-react";
 
 const SERVICE_LABELS: Record<string, string> = {
-  "website-design": "Website",
-  "ai-chatbot": "Chatbot",
+  "website-design": "Management Software",
+  "ai-chatbot": "AI Solutions",
   "business-automation": "Automation",
-  "blog-automation": "Blog Automation",
-  "all-it-solutions": "All IT",
+  "blog-automation": "Custom Software",
+  "all-it-solutions": "Hardware",
 };
 
 export function FeaturedWork() {
@@ -62,13 +61,11 @@ function FeaturedCard({
   index: number;
 }) {
   const ref = useReveal<HTMLDivElement>();
-  const tiltRef = useCardTilt<HTMLDivElement>({ max: 5 });
   const goCaseStudy = useRoute((s) => s.goCaseStudy);
 
   return (
     <div ref={ref} className="bb-reveal h-full" style={{ transitionDelay: `${index * 80}ms` }}>
       <div
-        ref={tiltRef}
         className="bb-card group h-full overflow-hidden cursor-pointer flex flex-col"
         onClick={() => goCaseStudy(cs.slug)}
         onKeyDown={(e) => {

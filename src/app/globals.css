@@ -446,34 +446,6 @@ html.dark, .dark {
   .bb-container--narrow { max-width: 880px; }
   .bb-container--wide   { max-width: 1320px; }
 
-  /* Spotlight card — radial gradient follows cursor (driven by useSpotlight hook) */
-  .bb-spotlight {
-    position: relative;
-    isolation: isolate;
-  }
-  .bb-spotlight::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(
-      circle 280px at var(--spotlight-x, 50%) var(--spotlight-y, -100%),
-      var(--spotlight-color, rgba(255, 201, 60, 0.08)),
-      transparent 60%
-    );
-    opacity: 0;
-    transition: opacity 320ms var(--ease-confident);
-    pointer-events: none;
-    z-index: 0;
-  }
-  .bb-spotlight:hover::before {
-    opacity: 1;
-  }
-  .bb-spotlight > * {
-    position: relative;
-    z-index: 1;
-  }
-
   /* Gradient border card — premium depth, used on featured cards */
   .bb-gradient-border {
     position: relative;
@@ -540,14 +512,6 @@ html.dark, .dark {
   /* Text balance for headings — Apple uses this */
   .bb-text-balance {
     text-wrap: balance;
-  }
-
-  /* Hide native cursor on fine-pointer devices when custom cursor is active */
-  @media (pointer: fine) {
-    body.bb-custom-cursor,
-    body.bb-custom-cursor * {
-      cursor: none !important;
-    }
   }
 }
 

@@ -79,7 +79,7 @@ export function AboutPage() {
           <SectionHeading
             eyebrow="Who we are"
             title="The roles behind every engagement."
-            subtitle="Engineering, design, and delivery — the three disciplines on every BlackBee project. No fabricated bios, no stock headshots."
+            subtitle="Engineering, design, and delivery — the three disciplines on every Platina Tech project. No fabricated bios, no stock headshots."
           />
           <div className="mt-12 grid gap-6 md:grid-cols-3" style={{ marginTop: "clamp(2.5rem, 5vw, 3.5rem)" }}>
             {ABOUT.roles.map((r, i) => (
@@ -116,7 +116,7 @@ export function AboutPage() {
                 We read every inquiry and reply with a real answer. No sales call required.
               </p>
             </div>
-            <BBButton variant="primary" size="lg" onClick={() => goContact()} magnetic>
+            <BBButton variant="primary" size="lg" onClick={() => goContact()}>
               Start a Project
               <ArrowRight size={16} />
             </BBButton>

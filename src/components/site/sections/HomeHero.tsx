@@ -1,6 +1,5 @@
 "use client";
 
-import { CanvasHero3D } from "@/components/site/ui/CanvasHero3D";
 import { BBButton } from "@/components/site/ui/BBButton";
 import { useReveal } from "@/hooks/site/use-reveal";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -18,10 +17,6 @@ export function HomeHero() {
       style={{ paddingTop: "clamp(120px, 16vh, 180px)", paddingBottom: "clamp(64px, 10vw, 120px)" }}
       aria-labelledby="hero-heading"
     >
-      {/* 3D wireframe canvas — the signature visual moment */}
-      <div className="absolute inset-0" aria-hidden="true">
-        <CanvasHero3D />
-      </div>
       {/* Hex grid texture — hero only, very faint */}
       <div className="absolute inset-0 bb-hex-grid" aria-hidden="true" style={{ opacity: 0.6 }} />
       {/* Radial vignette to focus center */}
@@ -62,7 +57,7 @@ export function HomeHero() {
           className="bb-reveal bb-text-hero bb-text-balance mt-6"
           style={{ transitionDelay: "80ms", maxWidth: "22ch", color: "var(--bb-text-primary)" }}
         >
-          We build the software your business runs on.
+          We build software that returns time to your business.
         </h1>
 
         <p
@@ -70,7 +65,7 @@ export function HomeHero() {
           className="bb-reveal bb-text-body-lg mt-7"
           style={{ transitionDelay: "160ms", maxWidth: "52ch", color: "var(--bb-text-secondary)" }}
         >
-          BlackBee is an engineering studio. We ship websites, AI chatbots, automations, and full software systems for founders and operators across 12 industries — and we stay on for three months after launch.
+          Platina Tech designs and delivers management software, AI solutions, and process automation for industrial, enterprise, and small business clients — together with the supporting hardware.
         </p>
 
         <div
@@ -78,7 +73,7 @@ export function HomeHero() {
           className="bb-reveal mt-10 flex flex-col sm:flex-row items-start sm:items-center"
           style={{ transitionDelay: "240ms", gap: "0.875rem" }}
         >
-          <BBButton variant="primary" size="lg" to="contact" magnetic>
+          <BBButton variant="primary" size="lg" to="contact">
             Start a Project
             <ArrowRight size={16} />
           </BBButton>
@@ -95,11 +90,11 @@ export function HomeHero() {
           style={{ transitionDelay: "320ms", gap: "0.5rem 1.5rem" }}
         >
           {[
-            "Hand-written code",
-            "AI chatbots on your docs",
-            "Automations with audit trails",
-            "3 months post-launch support",
-            "Other IT work welcome",
+            "Management software",
+            "AI solutions",
+            "Process automation",
+            "Custom software",
+            "Supporting hardware",
           ].map((t, i) => (
             <span
               key={t}

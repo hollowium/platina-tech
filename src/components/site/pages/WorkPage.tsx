@@ -5,16 +5,15 @@ import { CASE_STUDIES, SERVICES, type ServiceSlug } from "@/lib/site/content";
 import { SectionHeading } from "@/components/site/ui/SectionHeading";
 import { Badge } from "@/components/site/ui/Badge";
 import { useReveal } from "@/hooks/site/use-reveal";
-import { useCardTilt } from "@/hooks/site/use-card-tilt";
 import { useRoute } from "@/lib/site/store";
 import { ArrowUpRight } from "lucide-react";
 
 const SERVICE_LABELS: Record<ServiceSlug, string> = {
-  "website-design": "Websites",
-  "ai-chatbot": "Chatbots",
-  "business-automation": "Automations",
-  "blog-automation": "Blog Automation",
-  "all-it-solutions": "All IT",
+  "website-design": "Management Software",
+  "ai-chatbot": "AI Solutions",
+  "business-automation": "Automation",
+  "blog-automation": "Custom Software",
+  "all-it-solutions": "Hardware",
 };
 
 type Filter = "all" | ServiceSlug;
@@ -115,13 +114,11 @@ function FilterPill({
 
 function CaseCard({ cs, index }: { cs: (typeof CASE_STUDIES)[number]; index: number }) {
   const ref = useReveal<HTMLDivElement>();
-  const tiltRef = useCardTilt<HTMLDivElement>({ max: 4 });
   const goCaseStudy = useRoute((s) => s.goCaseStudy);
 
   return (
     <div ref={ref} className="bb-reveal h-full" style={{ transitionDelay: `${index * 70}ms` }}>
       <div
-        ref={tiltRef}
         className="bb-card group h-full overflow-hidden cursor-pointer flex flex-col md:flex-row"
         onClick={() => goCaseStudy(cs.slug)}
         onKeyDown={(e) => {

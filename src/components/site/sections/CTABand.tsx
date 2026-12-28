@@ -44,7 +44,7 @@ export function CTABand({
               </p>
             </div>
             <div className="shrink-0">
-              <BBButton variant="primary" size="lg" to="contact" magnetic>
+              <BBButton variant="primary" size="lg" to="contact">
                 {ctaLabel}
                 <ArrowRight size={16} />
               </BBButton>

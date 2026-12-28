@@ -14,11 +14,11 @@ import { db } from "@/lib/db";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const ALLOWED_SERVICES = new Set([
-  "Website Design & Development",
-  "AI Chatbot Integration",
-  "Business Process Automations",
-  "Blog Automation for Startups",
-  "Other software / IT work",
+  "Management Software",
+  "AI Solutions",
+  "Process Automation",
+  "Custom Software",
+  "Hardware & Deployment",
   "Not sure yet — help me figure it out",
 ]);
 

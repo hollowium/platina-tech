@@ -213,7 +213,6 @@ function ServiceSection({
                 variant="secondary"
                 size="md"
                 onClick={() => goContact()}
-                magnetic={false}
                 className="shrink-0"
               >
                 Talk to us about {service.shortName}
@@ -250,7 +249,7 @@ function CTASection() {
               Tell us what is broken or slow. We will point you at the right service — or tell you honestly if none of them are the fit.
             </p>
           </div>
-          <BBButton variant="primary" size="lg" to="contact" magnetic>
+          <BBButton variant="primary" size="lg" to="contact">
             Start a Project
             <ArrowRight size={16} />
           </BBButton>

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/site/ui/Logo";
 import { BBButton } from "@/components/site/ui/BBButton";
-import { NAV_LINKS } from "@/lib/site/content";
+import { CONTACT, NAV_LINKS } from "@/lib/site/content";
 import { useRoute } from "@/lib/site/store";
 import { Menu, X } from "lucide-react";
 
@@ -61,7 +61,7 @@ export function Header() {
               handleNav("home");
             }}
             className="inline-flex items-center"
-            aria-label="BlackBee home"
+            aria-label="Platina Tech home"
             style={{ color: "var(--bb-text-primary)" }}
           >
             <Logo size={28} />
@@ -85,7 +85,7 @@ export function Header() {
           </nav>
 
           <div className="hidden md:flex items-center" style={{ gap: "0.75rem" }}>
-            <BBButton variant="primary" size="md" to="contact" magnetic>
+            <BBButton variant="primary" size="md" to="contact">
               Start a Project
             </BBButton>
           </div>
@@ -149,7 +149,7 @@ export function Header() {
               Start a Project
             </BBButton>
             <p className="bb-text-caption mt-4" style={{ textAlign: "center" }}>
-              blackbeetechsolutions@gmail.com
+              {CONTACT.email}
             </p>
           </div>
         </nav>

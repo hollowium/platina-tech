@@ -1,7 +1,6 @@
 "use client";
 
 import { forwardRef, type ReactNode, type MouseEventHandler } from "react";
-import { useMagnetic } from "@/hooks/site/use-magnetic";
 import { useRoute } from "@/lib/site/store";
 import type { PageName } from "@/lib/site/content";
 
@@ -13,7 +12,6 @@ interface ButtonBaseProps {
   size?: Size;
   children: ReactNode;
   className?: string;
-  magnetic?: boolean;
   // Internal navigation target (uses the SPA router)
   to?: PageName;
   anchor?: string;
@@ -38,7 +36,6 @@ const variantClass: Record<Variant, string> = {
 
 /**
  * BlackBee button. Renders <a> if `href` or `to` is set, else <button>.
- * Magnetic effect auto-enabled on `primary` variant unless `magnetic={false}`.
  */
 export const BBButton = forwardRef<HTMLElement, ButtonBaseProps>(function BBButton(
   {
@@ -46,7 +43,6 @@ export const BBButton = forwardRef<HTMLElement, ButtonBaseProps>(function BBButt
     size = "md",
     children,
     className = "",
-    magnetic,
     to,
     anchor,
     caseSlug,
@@ -59,13 +55,6 @@ export const BBButton = forwardRef<HTMLElement, ButtonBaseProps>(function BBButt
   _ref
 ) {
   const go = useRoute((s) => s.go);
-  const magRef = useMagnetic<HTMLElement>({
-    strength: 0.22,
-    radius: 70,
-  });
-
-  const enableMagnetic =
-    magnetic ?? (variant === "primary" && typeof window !== "undefined" && window.matchMedia("(pointer: fine)").matches);
 
   const classes = `bb-btn ${variantClass[variant]} ${sizeClass[size]} ${className}`;
 
@@ -79,7 +68,6 @@ export const BBButton = forwardRef<HTMLElement, ButtonBaseProps>(function BBButt
       <a
         href={href}
         className={classes}
-        ref={magRef as React.Ref<HTMLAnchorElement>}
         onClick={onClick}
         aria-label={rest["aria-label"]}
       >
@@ -93,7 +81,6 @@ export const BBButton = forwardRef<HTMLElement, ButtonBaseProps>(function BBButt
       <a
         href="#"
         className={classes}
-        ref={magRef as React.Ref<HTMLAnchorElement>}
         onClick={(e) => {
           e.preventDefault();
           handleInternal(e);
@@ -109,7 +96,6 @@ export const BBButton = forwardRef<HTMLElement, ButtonBaseProps>(function BBButt
     <button
       type={type}
       className={classes}
-      ref={magRef as React.Ref<HTMLButtonElement>}
       onClick={onClick}
       disabled={disabled}
       aria-label={rest["aria-label"]}

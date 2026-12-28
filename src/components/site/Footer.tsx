@@ -72,7 +72,7 @@ export function Footer() {
             Legal pages are stubs — replace with real Privacy Policy and Terms reviewed by counsel before launch.
           </p>
           <p className="bb-text-caption" style={{ color: "var(--bb-text-tertiary)" }}>
-            &copy; {year} BlackBee Solutions. All rights reserved.
+            &copy; {year} Platina Tech. All rights reserved.
           </p>
         </div>
       </div>

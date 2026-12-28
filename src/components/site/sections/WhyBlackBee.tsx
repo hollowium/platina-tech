@@ -9,7 +9,7 @@ export function WhyBlackBee() {
     <section className="bb-section" aria-labelledby="why-heading">
       <div className="bb-container">
         <SectionHeading
-          eyebrow="Why BlackBee"
+          eyebrow="Why Platina Tech"
           title="Small, technical, and we hand over the keys."
           subtitle="We are not the cheapest option and not the biggest. We are the studio you call when you want it built right, shipped on time, and owned by you at the end."
         />

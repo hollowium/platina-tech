@@ -150,7 +150,7 @@ export function WorkDetailPage({ slug }: { slug: string }) {
                 Tell us what you are trying to fix. We will tell you honestly whether we can help.
               </p>
             </div>
-            <BBButton variant="primary" size="lg" onClick={() => goContact()} magnetic>
+            <BBButton variant="primary" size="lg" onClick={() => goContact()}>
               Start a Project
               <ArrowRight size={16} />
             </BBButton>
