@@ -1,8 +1,7 @@
 "use client";
 
-import { CASE_STUDIES, SERVICES, type CaseStudy } from "@/lib/site/content";
+import { CASE_IMAGES, CASE_STUDIES, SERVICES, type CaseStudy } from "@/lib/site/content";
 import { Badge } from "@/components/site/ui/Badge";
-import { AbstractVisual } from "@/components/site/ui/AbstractVisual";
 import { StatCallout } from "@/components/site/ui/StatCallout";
 import { BBButton } from "@/components/site/ui/BBButton";
 import { useReveal } from "@/hooks/site/use-reveal";
@@ -229,10 +228,16 @@ function PullQuote({ cs }: { cs: CaseStudy }) {
   );
 }
 
+const KIND_IMAGES: Record<"wireframe" | "flow" | "network" | "feed", string> = {
+  wireframe: "/images/case-fitness.jpg",
+  flow: "/images/svc-automation.jpg",
+  network: "/images/svc-ai.jpg",
+  feed: "/images/case-skincare.jpg",
+};
+
 function VisualBlock({
   caption,
   kind,
-  tint,
   index,
 }: {
   caption: string;
@@ -243,7 +248,14 @@ function VisualBlock({
   const ref = useReveal<HTMLDivElement>();
   return (
     <div ref={ref} className="bb-reveal" style={{ transitionDelay: `${index * 80}ms` }}>
-      <AbstractVisual kind={kind} tint={tint} label={caption} className="aspect-[4/3] w-full" />
+      <div className="aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-md)] border border-[var(--bb-border)] bg-[var(--bb-bg-elevated-2)] shadow-[var(--shadow-card)]">
+        <img
+          src={KIND_IMAGES[kind] ?? CASE_IMAGES["boutique-fitness-website"]}
+          alt={caption}
+          className="h-full w-full object-cover"
+          loading="lazy"
+        />
+      </div>
       <p
         className="bb-text-caption mt-3"
         style={{ color: "var(--bb-text-tertiary)", fontFamily: "var(--font-mono), ui-monospace, monospace" }}

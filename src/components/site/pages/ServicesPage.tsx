@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { SERVICES } from "@/lib/site/content";
+import { SERVICE_IMAGES, SERVICES } from "@/lib/site/content";
 import { SectionHeading } from "@/components/site/ui/SectionHeading";
-import { AbstractVisual } from "@/components/site/ui/AbstractVisual";
 import { BBButton } from "@/components/site/ui/BBButton";
 import { Badge } from "@/components/site/ui/Badge";
 import { useReveal } from "@/hooks/site/use-reveal";
@@ -221,14 +220,16 @@ function ServiceSection({
             </div>
           </div>
 
-          {/* Visual */}
+          {/* Photo */}
           <div style={{ gridArea: "visual" }}>
-            <AbstractVisual
-              kind={service.visualTheme}
-              tint={tint}
-              label={`${service.name} abstract visual`}
-              className="aspect-[4/3] w-full"
-            />
+            <div className="aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-md)] border border-[var(--bb-border)] bg-[var(--bb-bg-elevated-2)] shadow-[var(--shadow-card)]">
+              <img
+                src={SERVICE_IMAGES[service.slug]}
+                alt={service.name}
+                className="h-full w-full object-cover"
+                loading="lazy"
+              />
+            </div>
           </div>
         </div>
       </div>

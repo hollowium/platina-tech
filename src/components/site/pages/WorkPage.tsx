@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { CASE_STUDIES, SERVICES, type ServiceSlug } from "@/lib/site/content";
+import { CASE_IMAGES, CASE_STUDIES, SERVICES, type ServiceSlug } from "@/lib/site/content";
 import { SectionHeading } from "@/components/site/ui/SectionHeading";
 import { Badge } from "@/components/site/ui/Badge";
 import { useReveal } from "@/hooks/site/use-reveal";
@@ -131,77 +131,17 @@ function CaseCard({ cs, index }: { cs: (typeof CASE_STUDIES)[number]; index: num
         role="link"
         aria-label={`Read case study: ${cs.clientIndustry} — ${cs.projectType}`}
       >
-        {/* Visual band */}
+        {/* Photo band */}
         <div
-          className="relative md:w-2/5 overflow-hidden border-b md:border-b-0 md:border-r border-[var(--bb-border)] flex-shrink-0"
-          style={{
-            background: `linear-gradient(135deg, ${cs.accentTint}22 0%, var(--bb-bg-elevated-2) 100%)`,
-            minHeight: 180,
-          }}
-          aria-hidden="true"
+          className="relative md:w-2/5 overflow-hidden border-b md:border-b-0 md:border-r border-[var(--bb-border)] flex-shrink-0 bg-[var(--bb-bg-elevated-2)]"
+          style={{ minHeight: 200 }}
         >
-          <svg viewBox="0 0 300 240" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <linearGradient id={`wc-${cs.slug}`} x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor={cs.accentTint} stopOpacity="0.35" />
-                <stop offset="100%" stopColor={cs.accentTint} stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <rect width="300" height="240" fill={`url(#wc-${cs.slug})`} />
-            <g opacity="0.9">
-              {/* Theme-specific abstract */}
-              {cs.heroTheme === "local" && (
-                <>
-                  <circle cx="80" cy="100" r="36" fill="none" stroke={cs.accentTint} strokeWidth="1.5" opacity="0.6" />
-                  <circle cx="80" cy="100" r="18" fill={cs.accentTint} opacity="0.3" />
-                  <rect x="150" y="60" width="120" height="80" rx="8" fill="#1B1B1F" stroke="#2A2A2F" />
-                  <rect x="162" y="74" width="80" height="6" rx="3" fill={cs.accentTint} opacity="0.8" />
-                  <rect x="162" y="88" width="96" height="4" rx="2" fill="#3A3A42" />
-                  <rect x="162" y="100" width="70" height="4" rx="2" fill="#3A3A42" />
-                  <rect x="162" y="120" width="40" height="10" rx="3" fill={cs.accentTint} opacity="0.6" />
-                </>
-              )}
-              {cs.heroTheme === "saas" && (
-                <>
-                  {[[60, 80], [130, 60], [200, 90], [260, 70], [100, 150], [180, 160], [250, 150]].map(([cx, cy], i) => (
-                    <g key={i}>
-                      {i > 0 && i < 7 && (
-                        <line
-                          x1={[60, 130, 200, 260, 100, 180][i - 1]}
-                          y1={[80, 60, 90, 70, 150, 160][i - 1]}
-                          x2={cx}
-                          y2={cy}
-                          stroke="#3A3A42"
-                          strokeWidth="1"
-                        />
-                      )}
-                      <circle
-                        cx={cx}
-                        cy={cy}
-                        r={i === 1 || i === 5 ? 8 : 5}
-                        fill={i === 1 || i === 5 ? cs.accentTint : "#A6A6AD"}
-                        opacity="0.85"
-                      />
-                    </g>
-                  ))}
-                </>
-              )}
-              {cs.heroTheme === "dtc" && (
-                <>
-                  {[40, 110, 180].map((x, i) => (
-                    <g key={i}>
-                      <rect x={x} y={50} width={70} height={140} rx="6" fill="#1B1B1F" stroke="#2A2A2F" />
-                      <rect x={x + 8} y={60} width={54} height={70} rx="3" fill={cs.accentTint} opacity={0.25 + i * 0.18} />
-                      <rect x={x + 8} y={140} width={40} height={5} rx="2" fill={cs.accentTint} opacity="0.7" />
-                      <rect x={x + 8} y={152} width={54} height={3} rx="1.5" fill="#3A3A42" />
-                      <rect x={x + 8} y={162} width={30} height={3} rx="1.5" fill="#3A3A42" />
-                      <rect x={x + 8} y={175} width={20} height="10" rx="3" fill={cs.accentTint} opacity="0.5" />
-                    </g>
-                  ))}
-                </>
-              )}
-            </g>
-          </svg>
+          <img
+            src={CASE_IMAGES[cs.slug] ?? "/images/svc-custom.jpg"}
+            alt={cs.clientIndustry}
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            loading="lazy"
+          />
         </div>
 
         {/* Content */}

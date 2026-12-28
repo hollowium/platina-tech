@@ -1,6 +1,6 @@
 "use client";
 
-import { CASE_STUDIES, FEATURED_CASE_STUDY_SLUGS } from "@/lib/site/content";
+import { CASE_IMAGES, CASE_STUDIES, FEATURED_CASE_STUDY_SLUGS } from "@/lib/site/content";
 import { SectionHeading } from "@/components/site/ui/SectionHeading";
 import { Badge } from "@/components/site/ui/Badge";
 import { useReveal } from "@/hooks/site/use-reveal";
@@ -78,63 +78,19 @@ function FeaturedCard({
         role="link"
         aria-label={`Read case study: ${cs.clientIndustry}`}
       >
-        {/* Tinted hero band */}
-        <div
-          className="relative h-40 overflow-hidden border-b border-[var(--bb-border)]"
-          style={{ background: `linear-gradient(135deg, ${cs.accentTint}22 0%, var(--bb-bg-elevated-2) 100%)` }}
-          aria-hidden="true"
-        >
-          <svg viewBox="0 0 400 160" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <linearGradient id={`fc-${cs.slug}`} x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor={cs.accentTint} stopOpacity="0.4" />
-                <stop offset="100%" stopColor={cs.accentTint} stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <rect width="400" height="160" fill={`url(#fc-${cs.slug})`} />
-            {/* Industry-coded abstract shape */}
-            <g opacity="0.85">
-              {cs.heroTheme === "local" && (
-                <>
-                  <circle cx="80" cy="80" r="34" fill="none" stroke={cs.accentTint} strokeWidth="1.5" opacity="0.6" />
-                  <circle cx="80" cy="80" r="18" fill={cs.accentTint} opacity="0.3" />
-                  <rect x="160" y="50" width="220" height="60" rx="8" fill="#1B1B1F" stroke="#2A2A2F" />
-                  <rect x="175" y="65" width="120" height="6" rx="3" fill={cs.accentTint} opacity="0.8" />
-                  <rect x="175" y="78" width="160" height="4" rx="2" fill="#3A3A42" />
-                  <rect x="175" y="88" width="100" height="4" rx="2" fill="#3A3A42" />
-                </>
-              )}
-              {cs.heroTheme === "saas" && (
-                <>
-                  {/* Node graph */}
-                  {[[80, 60], [160, 50], [240, 70], [320, 55], [120, 110], [210, 120], [300, 110]].map(([cx, cy], i) => (
-                    <g key={i}>
-                      {i < 6 && i > 0 && (
-                        <line x1={[80, 160, 240, 320, 120, 210][i - 1]} y1={[60, 50, 70, 55, 110, 120][i - 1]} x2={cx} y2={cy} stroke="#3A3A42" strokeWidth="1" />
-                      )}
-                      <circle cx={cx} cy={cy} r={i === 1 || i === 5 ? 7 : 5} fill={i === 1 || i === 5 ? cs.accentTint : "#A6A6AD"} opacity="0.8" />
-                    </g>
-                  ))}
-                </>
-              )}
-              {cs.heroTheme === "dtc" && (
-                <>
-                  {[40, 120, 200, 280].map((x, i) => (
-                    <g key={i}>
-                      <rect x={x} y={40} width={70} height={80} rx="6" fill="#1B1B1F" stroke="#2A2A2F" />
-                      <rect x={x + 8} y={50} width={54} height={36} rx="3" fill={cs.accentTint} opacity={0.25 + i * 0.15} />
-                      <rect x={x + 8} y={92} width={40} height={4} rx="2" fill={cs.accentTint} opacity="0.7" />
-                      <rect x={x + 8} y={102} width={54} height={3} rx="1.5" fill="#3A3A42" />
-                      <rect x={x + 8} y={110} width={30} height={3} rx="1.5" fill="#3A3A42" />
-                    </g>
-                  ))}
-                </>
-              )}
-            </g>
-          </svg>
+        {/* Photo band */}
+        <div className="relative h-44 overflow-hidden border-b border-[var(--bb-border)] bg-[var(--bb-bg-elevated-2)]">
+          <img
+            src={CASE_IMAGES[cs.slug] ?? "/images/svc-custom.jpg"}
+            alt={cs.clientIndustry}
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            loading="lazy"
+          />
           <div className="absolute top-3 left-3 flex" style={{ gap: "0.4rem" }}>
             <Badge variant="accent">{SERVICE_LABELS[cs.serviceHero]}</Badge>
-            <Badge variant="outline">{cs.duration}</Badge>
+            <Badge variant="outline" className="bg-[var(--bb-bg-elevated)]/90 backdrop-blur-sm">
+              {cs.duration}
+            </Badge>
           </div>
         </div>
 

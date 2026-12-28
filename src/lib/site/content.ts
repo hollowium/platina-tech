@@ -12,6 +12,21 @@ export type ServiceSlug =
   | "blog-automation"
   | "all-it-solutions";
 
+export const SERVICE_IMAGES: Record<ServiceSlug, string> = {
+  "website-design": "/images/svc-custom.jpg",
+  "ai-chatbot": "/images/svc-ai.jpg",
+  "business-automation": "/images/svc-automation.jpg",
+  "blog-automation": "/images/svc-custom.jpg",
+  "all-it-solutions": "/images/svc-automation.jpg",
+};
+
+export const CASE_IMAGES: Record<string, string> = {
+  "boutique-fitness-website": "/images/case-fitness.jpg",
+  "saas-logistics-chatbot": "/images/svc-ai.jpg",
+  "regional-law-firm-automation": "/images/case-legal.jpg",
+  "dtc-skincare-blog-automation": "/images/case-skincare.jpg",
+};
+
 export interface Service {
   slug: ServiceSlug;
   order: number;
