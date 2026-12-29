@@ -66,13 +66,13 @@ export function Footer() {
           ))}
         </div>
 
-        {/* Legal stub note + copyright */}
+        {/* Copyright */}
         <div className="mt-12 pt-6 border-t border-[var(--bb-border)] flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <p className="bb-text-caption" style={{ color: "var(--bb-text-tertiary)", maxWidth: "64ch" }}>
-            Legal pages are stubs — replace with real Privacy Policy and Terms reviewed by counsel before launch.
-          </p>
           <p className="bb-text-caption" style={{ color: "var(--bb-text-tertiary)" }}>
             &copy; {year} Platina Tech. All rights reserved.
+          </p>
+          <p className="bb-text-caption" style={{ color: "var(--bb-text-tertiary)" }}>
+            Built and supported by the Platina Tech team.
           </p>
         </div>
       </div>

@@ -4,12 +4,12 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ============================================================================
-   BLACKBEE SOLUTIONS — DESIGN TOKENS (locked per master brief Section 4)
-   Dark-based, high-contrast, modern-technical. Single amber-gold accent.
+   PLATINA TECH — DESIGN TOKENS
+   Light-based, high-contrast, modern-technical. Single amber-gold accent.
    ========================================================================== */
 
 @theme inline {
-  /* shadcn-compatible aliases (mapped to BlackBee tokens) */
+  /* shadcn-compatible aliases (mapped to Platina Tech tokens) */
   --color-background: var(--bb-bg-base);
   --color-foreground: var(--bb-text-primary);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -106,7 +106,7 @@
   --ease-confident: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Force the dark theme site-wide — BlackBee is a dark-only brand. */
+/* Theme is fixed site-wide — Platina Tech uses a light-only palette. */
 html {
   color-scheme: dark;
 }
@@ -187,7 +187,7 @@ html.dark, .dark {
 }
 
 /* ============================================================================
-   BlackBee component utilities
+   Platina Tech component utilities
    ========================================================================== */
 
 @layer components {

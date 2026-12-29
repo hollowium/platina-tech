@@ -79,7 +79,7 @@ export function AboutPage() {
           <SectionHeading
             eyebrow="Who we are"
             title="The roles behind every engagement."
-            subtitle="Engineering, design, and delivery — the three disciplines on every Platina Tech project. No fabricated bios, no stock headshots."
+            subtitle="Engineering, design, and delivery — the three disciplines on every Platina Tech project, working together from scope to launch."
           />
           <div className="mt-12 grid gap-6 md:grid-cols-3" style={{ marginTop: "clamp(2.5rem, 5vw, 3.5rem)" }}>
             {ABOUT.roles.map((r, i) => (

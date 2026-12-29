@@ -55,9 +55,9 @@ export function ContactPage() {
     setServerMsg("");
 
     try {
-      // Real backend: POST to /api/contact. The route validates again server-side,
-      // rate-limits per IP, and stores the submission in memory (swap for a
-      // database or inbox forwarder before launch — see the route file).
+      // POST to /api/contact. The route validates again server-side,
+      // rate-limits per IP, and stores the submission via Prisma when a
+      // database is configured.
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -168,13 +168,13 @@ function ContactInfo() {
         <div className="mt-4 flex flex-col" style={{ gap: "0.5rem" }}>
           {CONTACT.phones.map((phone) => (
             <a
-              key={phone}
-              href={`tel:${phone}`}
+              key={phone.href}
+              href={phone.href}
               className="bb-text-body inline-flex items-center transition-colors hover:text-[var(--bb-accent)]"
               style={{ color: "var(--bb-text-secondary)", gap: "0.5rem" }}
             >
               <Phone size={16} style={{ color: "var(--bb-text-tertiary)" }} />
-              {phone}
+              {phone.label}
             </a>
           ))}
         </div>

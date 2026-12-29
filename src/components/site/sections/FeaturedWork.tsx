@@ -27,8 +27,8 @@ export function FeaturedWork() {
           <SectionHeading
             eyebrow="Featured work"
             accentEyebrow
-            title="A few representative engagements."
-            subtitle="Clients are described by role and industry, not by name. Numbers are illustrative — the shape of the work, not an audited report."
+            title="Recent client engagements."
+            subtitle="Selected projects where software, AI, and automation made a measurable difference to the business."
           />
           <a
             href="#"

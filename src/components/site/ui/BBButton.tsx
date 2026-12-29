@@ -35,7 +35,7 @@ const variantClass: Record<Variant, string> = {
 };
 
 /**
- * BlackBee button. Renders <a> if `href` or `to` is set, else <button>.
+ * Platina Tech button. Renders <a> if `href` or `to` is set, else <button>.
  */
 export const BBButton = forwardRef<HTMLElement, ButtonBaseProps>(function BBButton(
   {

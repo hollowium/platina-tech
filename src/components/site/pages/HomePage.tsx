@@ -6,7 +6,7 @@ import { ServicesOverview } from "@/components/site/sections/ServicesOverview";
 import { HowWeWork } from "@/components/site/sections/HowWeWork";
 import { FeaturedWork } from "@/components/site/sections/FeaturedWork";
 import { EngagementPrinciples } from "@/components/site/sections/EngagementPrinciples";
-import { WhyBlackBee } from "@/components/site/sections/WhyBlackBee";
+import { WhyPlatinaTech } from "@/components/site/sections/WhyPlatinaTech";
 import { FaqSection } from "@/components/site/sections/FaqSection";
 import { CTABand } from "@/components/site/sections/CTABand";
 
@@ -19,7 +19,7 @@ export function HomePage() {
       <FeaturedWork />
       <HowWeWork />
       <EngagementPrinciples />
-      <WhyBlackBee />
+      <WhyPlatinaTech />
       <FaqSection />
       <CTABand />
     </>

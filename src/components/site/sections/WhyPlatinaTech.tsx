@@ -4,7 +4,7 @@ import { VALUE_PROPS } from "@/lib/site/content";
 import { SectionHeading } from "@/components/site/ui/SectionHeading";
 import { useReveal } from "@/hooks/site/use-reveal";
 
-export function WhyBlackBee() {
+export function WhyPlatinaTech() {
   return (
     <section className="bb-section" aria-labelledby="why-heading">
       <div className="bb-container">

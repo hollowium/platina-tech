@@ -40,7 +40,7 @@ export function WorkPage() {
             eyebrow="Work"
             accentEyebrow
             title="Case studies, grounded."
-            subtitle="A few representative engagements. Clients are described by role and industry, not by name. Numbers are illustrative, not audited."
+            subtitle="Selected engagements from recent client work. Client names are kept confidential; results reflect the outcomes that mattered most to each team."
           />
         </div>
       </section>

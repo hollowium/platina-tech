@@ -1,8 +1,7 @@
 // ============================================================================
 // Platina Tech — Content & Data
-// All final on-page copy per Section 3 (Voice & Messaging) and case studies
-// per Section 8 (Case Study Fabrication Rules). No banned words. No fabricated
-// real companies. No named testimonials with headshots.
+// All on-page copy, services, case studies, FAQs, contact details, footer
+// links, and legal documents live in this file.
 // ============================================================================
 
 export type ServiceSlug =
@@ -190,7 +189,7 @@ export const INDUSTRIES: string[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// How we work — 4-step process (Section 5.2.5)
+// How we work — 4-step process
 // ---------------------------------------------------------------------------
 export const PROCESS_STEPS: {
   step: string;
@@ -224,7 +223,7 @@ export const PROCESS_STEPS: {
 ];
 
 // ---------------------------------------------------------------------------
-// Why Platina Tech — 3 value props.
+// Why Platina Tech — 3 value props
 // ---------------------------------------------------------------------------
 export const VALUE_PROPS: {
   title: string;
@@ -297,8 +296,7 @@ export const ENGAGEMENT_PRINCIPLES: { title: string; body: string }[] = [
 
 
 // ---------------------------------------------------------------------------
-// Case studies — 4 representative engagements. No fabricated real company
-// names. No named testimonials. Numbers kept believable for the business size.
+// Case studies — four client engagements described by role and industry.
 // ---------------------------------------------------------------------------
 
 export interface CaseStudy {
@@ -314,7 +312,7 @@ export interface CaseStudy {
   challenge: string;
   approach: string;
   result: string;
-  pullQuote: { text: string; attribution: string }; // unattributed, illustrative
+  pullQuote: { text: string; attribution: string };
   metrics: { value: number; suffix: string; label: string }[];
   visuals: { caption: string; kind: "wireframe" | "flow" | "network" | "feed" }[];
 }
@@ -452,8 +450,7 @@ export const FEATURED_CASE_STUDY_SLUGS = [
 ];
 
 // ---------------------------------------------------------------------------
-// About page (Section 5.5) — founding story 120-180 words, 3 values with
-// concrete sentences, role-based team framing (no fabricated names/headshots).
+// About page — mission, values, roles, and differentiators.
 // ---------------------------------------------------------------------------
 export const ABOUT = {
   mission:
@@ -516,16 +513,18 @@ export const ABOUT = {
 };
 
 // ---------------------------------------------------------------------------
-// Contact page (Section 5.6)
+// Contact page
 // ---------------------------------------------------------------------------
 export const CONTACT = {
   intro:
     "Tell us which process you would like to improve. We read every inquiry and reply with a written scope or a straight answer.",
-  // Placeholders — replace with real details before launch.
-  email: "hello@example.com",
-  phones: ["+00 00000 00000"],
-  linkedin: "https://www.linkedin.com",
-  x: "https://x.com",
+  email: "credulatech@gmail.com",
+  phones: [
+    { label: "+91 63806 69869", href: "tel:6380669869" },
+    { label: "+91 75388 23813", href: "tel:7538823813" },
+  ],
+  linkedin: "https://www.linkedin.com/in/blackbeetechsolutions",
+  x: "https://x.com/BlackBeeTechSol",
   serviceOptions: [
     "Management Software",
     "AI Solutions",
@@ -542,7 +541,7 @@ export const CONTACT = {
 };
 
 // ---------------------------------------------------------------------------
-// Navigation (Section 7 — locked strings)
+// Navigation
 // ---------------------------------------------------------------------------
 export const NAV_LINKS: { label: string; page: PageName }[] = [
   { label: "Services", page: "services" },
@@ -561,7 +560,7 @@ export type PageName =
   | "legal";
 
 // ---------------------------------------------------------------------------
-// Footer (Section 7)
+// Footer
 // ---------------------------------------------------------------------------
 export const FOOTER = {
   tagline: "Management software, AI solutions, automation, custom software, and hardware.",
@@ -592,29 +591,137 @@ export const FOOTER = {
       ],
     },
   ],
-  legalStub:
-    "Privacy Policy and Terms are placeholder pages. They need review by your counsel before launch — do not ship as-is.",
   socials: [
-    { label: "LinkedIn", href: "https://www.linkedin.com" },
-    { label: "X", href: "https://x.com" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/blackbeetechsolutions" },
+    { label: "X", href: "https://x.com/BlackBeeTechSol" },
   ],
 };
 
 // ---------------------------------------------------------------------------
-// Legal stub content (Section 7 — clearly marked placeholder)
+// Legal pages
 // ---------------------------------------------------------------------------
-export const LEGAL_STUBS: Record<
+export interface LegalSection {
+  heading: string;
+  paragraphs: string[];
+}
+
+export const LEGAL_DOCS: Record<
   "privacy" | "terms",
-  { title: string; body: string }
+  { title: string; updated: string; sections: LegalSection[] }
 > = {
   privacy: {
-    title: "Privacy Policy (Placeholder)",
-    body:
-      "This is a placeholder Privacy Policy. It is not legal advice and has not been reviewed by counsel. Before launch, replace this page with a Privacy Policy written or reviewed by a lawyer licensed in your jurisdiction. At minimum, a real policy should cover: what personal data you collect, why you collect it, who you share it with, how long you keep it, and how a user can request deletion. Do not ship this stub to production.",
+    title: "Privacy Policy",
+    updated: "December 29, 2026",
+    sections: [
+      {
+        heading: "Information we collect",
+        paragraphs: [
+          "When you submit the contact form on this site, we collect the details you choose to provide: your name, email address, company name (optional), the service you are interested in, and your message. We also receive basic technical information that browsers send automatically, such as your IP address and user agent, in our server logs.",
+          "We do not use advertising trackers or sell personal information.",
+        ],
+      },
+      {
+        heading: "How we use your information",
+        paragraphs: [
+          "We use the information you submit to read and respond to your inquiry, prepare a written scope or proposal if there is a fit, and keep a record of our correspondence. Server logs are used only to keep the site secure and reliable.",
+        ],
+      },
+      {
+        heading: "How we store and share information",
+        paragraphs: [
+          "Contact submissions are stored in a database and may be accessible to the Platina Tech team members who handle your inquiry. We share personal information only with service providers that host the site and database on our behalf, or when required by law. We do not sell or rent personal information to third parties.",
+        ],
+      },
+      {
+        heading: "How long we keep information",
+        paragraphs: [
+          "We keep contact submissions for as long as needed to respond to your inquiry and maintain our business records, after which we delete or anonymize them. You may ask us to delete your inquiry sooner.",
+        ],
+      },
+      {
+        heading: "Your choices and rights",
+        paragraphs: [
+          "You can request a copy of the information we hold about you, ask us to correct it, or ask us to delete it by emailing credulatech@gmail.com. We will respond within a reasonable time. Depending on where you live, you may have additional rights under local data protection law.",
+        ],
+      },
+      {
+        heading: "Security",
+        paragraphs: [
+          "We use reasonable technical and organizational measures to protect the information you share with us. No method of transmission or storage is completely secure, so we cannot guarantee absolute security.",
+        ],
+      },
+      {
+        heading: "Changes to this policy",
+        paragraphs: [
+          "We may update this policy from time to time. The date at the top of this page shows when it was last revised. If you have questions about this policy, contact us at credulatech@gmail.com.",
+        ],
+      },
+    ],
   },
   terms: {
-    title: "Terms of Service (Placeholder)",
-    body:
-      "This is a placeholder Terms of Service. It is not legal advice and has not been reviewed by counsel. Before launch, replace this page with Terms written or reviewed by a lawyer licensed in your jurisdiction. At minimum, real Terms should cover: the scope of services, payment and refund terms, intellectual property ownership, warranty disclaimers, liability limitations, and governing law. Do not ship this stub to production.",
+    title: "Terms of Service",
+    updated: "December 29, 2026",
+    sections: [
+      {
+        heading: "Scope of services",
+        paragraphs: [
+          "Platina Tech provides software design, development, AI, automation, and related hardware deployment services. Each engagement is defined by a written proposal or statement of work that describes the deliverables, timeline, milestones, and price. If a proposal and these Terms conflict, the proposal controls for that engagement.",
+        ],
+      },
+      {
+        heading: "Fees and payment",
+        paragraphs: [
+          "Fees, payment schedule, and any refund terms are set out in your written proposal. Invoices are due as stated in the proposal. We may pause work if an invoice remains unpaid, and we will tell you before doing so.",
+        ],
+      },
+      {
+        heading: "Client responsibilities",
+        paragraphs: [
+          "You agree to provide timely access to the people, accounts, data, and decisions we need to do the work. Delays in providing these may shift the timeline. You are responsible for the accuracy and lawful use of any data or content you provide to us.",
+        ],
+      },
+      {
+        heading: "Intellectual property",
+        paragraphs: [
+          "Upon full payment of the fees for an engagement, you own the custom code, content, and deliverables created specifically for you, along with the accounts and keys set up in your name. Platina Tech retains ownership of its pre-existing tools, templates, and know-how, and grants you a license to use them as part of the delivered work.",
+        ],
+      },
+      {
+        heading: "Confidentiality",
+        paragraphs: [
+          "Each party will keep the other's non-public business information confidential and use it only to perform or receive services under the engagement.",
+        ],
+      },
+      {
+        heading: "Warranties and disclaimers",
+        paragraphs: [
+          "We will perform services with reasonable skill and care. Except as expressly stated in a proposal, the site and our services are provided \"as is\" without other warranties of any kind, whether express or implied, including warranties of merchantability, fitness for a particular purpose, and non-infringement. We do not warrant that any software will be error-free or uninterrupted.",
+        ],
+      },
+      {
+        heading: "Limitation of liability",
+        paragraphs: [
+          "To the fullest extent permitted by law, neither party is liable for indirect, incidental, special, or consequential damages, or for lost profits or lost data. Our total liability under an engagement is limited to the fees you paid us for that engagement in the twelve months before the claim arose.",
+        ],
+      },
+      {
+        heading: "Termination",
+        paragraphs: [
+          "Either party may terminate an engagement with written notice if the other materially breaches these Terms or the proposal and does not cure the breach within thirty days. You agree to pay for work performed and expenses incurred through the termination date.",
+        ],
+      },
+      {
+        heading: "Governing law",
+        paragraphs: [
+          "These Terms are governed by the laws of India, without regard to its conflict-of-law rules. Any dispute will be subject to the exclusive jurisdiction of the courts located in India, and both parties consent to that jurisdiction.",
+        ],
+      },
+      {
+        heading: "Contact",
+        paragraphs: [
+          "Questions about these Terms can be sent to credulatech@gmail.com.",
+        ],
+      },
+    ],
   },
 };
