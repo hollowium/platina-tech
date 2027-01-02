@@ -1,31 +1,25 @@
 "use client";
 
 /**
- * Platina Tech logo — a clean geometric mark.
+ * Platina Tech logo — sharp monochrome PT monogram.
  */
-export function Logo({ className = "", size = 28 }: { className?: string; size?: number }) {
+export function Logo({ className = "", size = 34 }: { className?: string; size?: number }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <svg
+      <img
+        src="/images/platina-logo.jpg"
+        alt=""
         width={size}
         height={size}
-        viewBox="0 0 30 30"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-      >
-        <rect width="30" height="30" rx="4" fill="var(--bb-accent)" />
-        <path
-          d="M9 7h8a6.5 6.5 0 0 1 0 13h-3v3H9zm5 5v3h3a1.5 1.5 0 0 0 0-3z"
-          fill="var(--bb-bg-base)"
-        />
-      </svg>
+        className="shrink-0 rounded-md object-cover mix-blend-screen"
+        style={{ width: size, height: size }}
+      />
       <span
-        className="bb-text-h4"
-        style={{ fontFamily: "var(--font-display)", fontWeight: 700, letterSpacing: "-0.01em", lineHeight: 1 }}
+        className="text-sm font-bold uppercase tracking-[0.14em] text-white"
+        style={{ fontFamily: "var(--font-manrope)", lineHeight: 1 }}
       >
         Platina Tech
-        <span style={{ color: "var(--bb-accent)" }}>.</span>
       </span>
     </span>
   );

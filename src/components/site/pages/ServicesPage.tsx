@@ -10,11 +10,11 @@ import { useRoute } from "@/lib/site/store";
 import { Check, ArrowRight } from "lucide-react";
 
 const SERVICE_TINTS: Record<string, string> = {
-  "website-design": "#FFC93C",
+  "website-design": "#FFFFFF",
   "ai-chatbot": "#7DD3FC",
   "business-automation": "#3ECF8E",
   "blog-automation": "#FFD666",
-  "all-it-solutions": "#FFC93C",
+  "all-it-solutions": "#FFFFFF",
 };
 
 export function ServicesPage() {

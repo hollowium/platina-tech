@@ -1,25 +1,32 @@
 "use client";
 
 import { PROCESS_STEPS } from "@/lib/site/content";
-import { SectionHeading } from "@/components/site/ui/SectionHeading";
 import { useReveal } from "@/hooks/site/use-reveal";
 
 export function HowWeWork() {
-  return (
-    <section className="bb-section bg-[var(--bb-bg-elevated)]" aria-labelledby="how-heading">
-      <div className="bb-container">
-        <SectionHeading
-          eyebrow="How we work"
-          title="A four-step process. No surprises."
-          subtitle="Every engagement follows the same shape. You always know what is happening, what is next, and what you are paying for."
-        />
+  const headerRef = useReveal<HTMLDivElement>();
 
-        <div
-          className="mt-12 grid gap-6 md:grid-cols-4 md:gap-4"
-          style={{ marginTop: "clamp(2.5rem, 5vw, 3.5rem)" }}
-        >
+  return (
+    <section
+      id="process"
+      aria-labelledby="how-heading"
+      className="relative border-t border-white/15 bg-black py-24 md:py-36"
+    >
+      <div className="container-x">
+        <div ref={headerRef} className="bb-reveal mb-14 md:mb-20">
+          <p className="eyebrow mb-5 flex items-center gap-3">
+            <span className="font-mono text-xs tracking-widest text-white">03</span>
+            <span aria-hidden="true" className="h-px w-8 bg-white/30" />
+            Process
+          </p>
+          <h2 id="how-heading" className="display text-[clamp(2.5rem,6vw,6rem)] text-white">
+            How we work
+          </h2>
+        </div>
+
+        <div className="grid gap-px border border-white/15 bg-white/15 md:grid-cols-2 lg:grid-cols-4">
           {PROCESS_STEPS.map((step, i) => (
-            <ProcessStepCard key={step.step} step={step} index={i} total={PROCESS_STEPS.length} />
+            <ProcessStepCard key={step.step} step={step} index={i} />
           ))}
         </div>
       </div>
@@ -30,65 +37,29 @@ export function HowWeWork() {
 function ProcessStepCard({
   step,
   index,
-  total,
 }: {
   step: (typeof PROCESS_STEPS)[number];
   index: number;
-  total: number;
 }) {
   const ref = useReveal<HTMLDivElement>();
   return (
     <div
       ref={ref}
-      className="bb-reveal relative"
-      style={{ transitionDelay: `${index * 80}ms` }}
+      className="bb-reveal flex min-h-[280px] flex-col justify-between bg-black p-7 transition-colors duration-500 hover:bg-[#080808] md:p-9"
+      style={{ transitionDelay: `${index * 60}ms` }}
     >
-      {/* Connector arrow on desktop */}
-      {index < total - 1 && (
-        <div
-          className="hidden md:block absolute top-7 -right-2 text-[var(--bb-border-strong)]"
-          aria-hidden="true"
-          style={{ zIndex: 1 }}
-        >
-          <svg width="20" height="12" viewBox="0 0 20 12" fill="none">
-            <path d="M0 6 H16 M12 2 L16 6 L12 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </div>
-      )}
-
-      <div className="flex flex-col h-full p-6 rounded-[var(--radius-md)] border border-[var(--bb-border)] bg-[var(--bb-bg-base)]" style={{ gap: "0.875rem" }}>
-        <div className="flex items-center justify-between">
-          <span
-            className="bb-text-mono"
-            style={{
-              fontSize: "0.75rem",
-              color: "var(--bb-accent)",
-              letterSpacing: "0.18em",
-              fontWeight: 500,
-            }}
-          >
-            STEP {step.step}
-          </span>
-          <span
-            className="bb-text-h2"
-            style={{
-              color: "var(--bb-border-strong)",
-              fontFamily: "var(--font-display), sans-serif",
-              fontWeight: 700,
-              lineHeight: 1,
-            }}
-            aria-hidden="true"
-          >
-            {step.step}
-          </span>
-        </div>
-        <h3 className="bb-text-h4" style={{ color: "var(--bb-text-primary)" }}>
+      <div>
+        <span className="font-mono text-xs uppercase tracking-[0.2em] text-white/45">
+          Step {step.step}
+        </span>
+        <h3 className="display mt-6 text-3xl text-white md:text-4xl">
           {step.title}
         </h3>
-        <p className="bb-text-small" style={{ color: "var(--bb-text-secondary)" }}>
-          {step.body}
-        </p>
       </div>
+
+      <p className="mt-10 text-sm leading-relaxed text-white/66">
+        {step.body}
+      </p>
     </div>
   );
 }

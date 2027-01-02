@@ -51,8 +51,8 @@ export function ScrollUtils() {
           style={{
             height: "100%",
             width: `${progress * 100}%`,
-            background: "linear-gradient(90deg, var(--bb-accent) 0%, var(--bb-accent-hover) 100%)",
-            boxShadow: "0 0 8px rgba(255, 201, 60, 0.5)",
+            background: "#ffffff",
+            boxShadow: "0 0 8px rgba(255, 255, 255, 0.45)",
             transition: "width 80ms linear",
           }}
         />

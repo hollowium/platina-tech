@@ -163,7 +163,7 @@ export const TRUST_STATS: {
   label: string;
   displayValue?: string;
 }[] = [
-  { value: 26, suffix: "+", label: "Projects delivered" },
+  { value: 10, suffix: "+", label: "Projects delivered" },
   { value: 3, suffix: " hrs", label: "Saved per day" },
   { value: 100, suffix: "%", label: "Written scope & pricing" },
   { value: 1, suffix: "", label: "Partner for software, AI & hardware", displayValue: "One" },
@@ -456,7 +456,7 @@ export const ABOUT = {
   mission:
     "We are the engineering team growing businesses hire when they need software shipped — not strategized, not slid across a deck, shipped.",
   foundingStory:
-    "Platina Tech is a software company delivering management software, AI solutions, and process automation for industrial, enterprise, and small business clients, together with the supporting hardware. Our priority is returning valuable time to your teams by starting with the process that currently demands the most manual effort. Twenty-six-plus engagements in, the model holds: written scope and transparent pricing before development begins, early working software to guide refinements, and clear updates that require no technical background. We deploy the solution, train your team, and support you after launch.",
+    "Platina Tech is a software company delivering management software, AI solutions, and process automation for industrial, enterprise, and small business clients, together with the supporting hardware. Our priority is returning valuable time to your teams by starting with the process that currently demands the most manual effort. Ten-plus engagements in, the model holds: written scope and transparent pricing before development begins, early working software to guide refinements, and clear updates that require no technical background. We deploy the solution, train your team, and support you after launch.",
   approach:
     "Every engagement starts with a written scope. We map the problem, lock the architecture, then build in weekly reviewable slices so you see real progress every Friday — not a surprise reveal at the end. We use the smallest stack that solves the problem and leave you with a runbook, not a black box. If something is a bad fit, we say so before we start, not on the invoice.",
   values: [
@@ -518,7 +518,7 @@ export const ABOUT = {
 export const CONTACT = {
   intro:
     "Tell us which process you would like to improve. We read every inquiry and reply with a written scope or a straight answer.",
-  email: "credulatech@gmail.com",
+  email: "contact@sujith.tech",
   phones: [
     { label: "+91 63806 69869", href: "tel:6380669869" },
     { label: "+91 75388 23813", href: "tel:7538823813" },
@@ -641,7 +641,7 @@ export const LEGAL_DOCS: Record<
       {
         heading: "Your choices and rights",
         paragraphs: [
-          "You can request a copy of the information we hold about you, ask us to correct it, or ask us to delete it by emailing credulatech@gmail.com. We will respond within a reasonable time. Depending on where you live, you may have additional rights under local data protection law.",
+          "You can request a copy of the information we hold about you, ask us to correct it, or ask us to delete it by emailing contact@sujith.tech. We will respond within a reasonable time. Depending on where you live, you may have additional rights under local data protection law.",
         ],
       },
       {
@@ -653,7 +653,7 @@ export const LEGAL_DOCS: Record<
       {
         heading: "Changes to this policy",
         paragraphs: [
-          "We may update this policy from time to time. The date at the top of this page shows when it was last revised. If you have questions about this policy, contact us at credulatech@gmail.com.",
+          "We may update this policy from time to time. The date at the top of this page shows when it was last revised. If you have questions about this policy, contact us at contact@sujith.tech.",
         ],
       },
     ],
@@ -719,7 +719,7 @@ export const LEGAL_DOCS: Record<
       {
         heading: "Contact",
         paragraphs: [
-          "Questions about these Terms can be sent to credulatech@gmail.com.",
+          "Questions about these Terms can be sent to contact@sujith.tech.",
         ],
       },
     ],

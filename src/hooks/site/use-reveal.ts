@@ -17,8 +17,8 @@ import { useEffect, useRef, useState } from "react";
 
 const IO_OPTIONS: IntersectionObserverInit = {
   root: null,
-  rootMargin: "0px 0px -10% 0px",
-  threshold: 0.15,
+  rootMargin: "0px 0px -2% 0px",
+  threshold: 0.01,
 };
 
 // Respect reduced motion globally for this module.

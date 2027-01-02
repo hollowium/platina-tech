@@ -6,8 +6,6 @@ interface StatCalloutProps {
   value: number;
   suffix?: string;
   label: string;
-  /** If the "value" should be displayed as-is without count-up (e.g. for
-   * non-numeric prefixes), set displayOnly and pass displayValue. */
   displayOnly?: boolean;
   displayValue?: string;
   size?: "md" | "lg";
@@ -22,32 +20,18 @@ export function StatCallout({
   size = "md",
 }: StatCalloutProps) {
   const { ref, display } = useCountUp(value, { duration: 1100 });
-  const fontSize = size === "lg" ? "clamp(2rem, 4vw, 2.75rem)" : "clamp(1.75rem, 3vw, 2.25rem)";
+  const fontSize = size === "lg" ? "clamp(2.5rem, 5vw, 4rem)" : "clamp(2rem, 4vw, 3rem)";
   return (
-    <div className="flex flex-col" style={{ gap: "0.35rem" }}>
+    <div className="flex flex-col gap-2">
       <span
         ref={ref}
-        className="bb-text-mono"
-        style={{
-          fontSize,
-          lineHeight: 1,
-          fontWeight: 500,
-          color: "var(--bb-text-primary)",
-          letterSpacing: "-0.01em",
-        }}
+        className="display text-white"
+        style={{ fontSize, lineHeight: 0.95 }}
       >
         {displayOnly ? displayValue : display}
-        <span style={{ color: "var(--bb-accent)" }}>{suffix}</span>
+        <span className="text-white/50">{suffix}</span>
       </span>
-      <span
-        className="bb-text-caption"
-        style={{
-          textTransform: "uppercase",
-          letterSpacing: "0.14em",
-          color: "var(--bb-text-tertiary)",
-          fontFamily: "var(--font-mono), ui-monospace, monospace",
-        }}
-      >
+      <span className="eyebrow">
         {label}
       </span>
     </div>

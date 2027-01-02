@@ -1,226 +1,131 @@
 "use client";
 
+import { useState } from "react";
 import { SERVICES } from "@/lib/site/content";
-import { SectionHeading } from "@/components/site/ui/SectionHeading";
 import { useReveal } from "@/hooks/site/use-reveal";
 import { useRoute } from "@/lib/site/store";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
 
 export function ServicesOverview() {
+  const [openSlug, setOpenSlug] = useState<string>(SERVICES[0].slug);
   const go = useRoute((s) => s.go);
-  const named = SERVICES.filter((s) => !s.isCatchAll);
-  const catchAll = SERVICES.find((s) => s.isCatchAll);
+  const headerRef = useReveal<HTMLDivElement>();
 
   return (
-    <section className="bb-section" aria-labelledby="services-overview-heading">
-      <div className="bb-container">
-        <SectionHeading
-          eyebrow="What we do"
-          accentEyebrow
-          title="Software, end to end."
-          subtitle="Four named services, plus everything else. We scope it, build it, ship it, and support it for three months."
-        />
-
-        <div
-          className="grid gap-px bg-[var(--bb-border)] border border-[var(--bb-border)] rounded-[var(--radius-lg)] overflow-hidden"
-          style={{ marginTop: "clamp(2.5rem, 5vw, 3.5rem)" }}
-        >
-          <div className="grid md:grid-cols-2 gap-px bg-[var(--bb-border)]">
-            {named.map((service, i) => (
-              <ServiceCard
-                key={service.slug}
-                service={service}
-                index={i}
-                onClick={() => go("services", { anchor: service.slug })}
-              />
-            ))}
+    <section
+      id="services"
+      aria-labelledby="services-overview-heading"
+      className="relative bg-black py-24 md:py-36"
+    >
+      <div className="container-x">
+        <div ref={headerRef} className="bb-reveal mb-14 grid gap-8 md:mb-20 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <p className="eyebrow mb-5 flex items-center gap-3">
+              <span className="font-mono text-xs tracking-widest text-white">01</span>
+              <span aria-hidden="true" className="h-px w-8 bg-white/30" />
+              Services
+            </p>
+            <h2
+              id="services-overview-heading"
+              className="display text-[clamp(2.75rem,8vw,7.5rem)] text-white"
+            >
+              What we build
+            </h2>
           </div>
+          <p className="max-w-sm text-base leading-relaxed text-white/66 lg:col-span-4 lg:justify-self-end">
+            Five core capabilities — scoped in writing before code, delivered in weekly slices, and supported for three months after launch.
+          </p>
         </div>
 
-        {catchAll && (
-          <div style={{ marginTop: "1rem" }}>
-            <CatchAllCard
-              service={catchAll}
-              index={named.length}
-              onClick={() => go("services", { anchor: catchAll.slug })}
-            />
-          </div>
-        )}
+        {/* Vygron signature numbered accordion */}
+        <ul className="border-t border-white/15">
+          {SERVICES.map((service) => {
+            const isOpen = openSlug === service.slug;
+            const panelId = `${service.slug}-panel`;
+
+            return (
+              <li key={service.slug} id={service.slug} className="border-b border-white/15">
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => setOpenSlug(isOpen ? "" : service.slug)}
+                    className="group grid w-full grid-cols-[2.75rem_1fr_auto] items-center gap-4 py-7 text-left md:grid-cols-[5.5rem_1fr_1fr_auto] md:py-9"
+                  >
+                    <span
+                      className={`font-mono text-sm transition-colors ${
+                        isOpen ? "text-white" : "text-white/40 group-hover:text-white/70"
+                      }`}
+                    >
+                      0{service.order}
+                    </span>
+                    <span
+                      className={`display text-[clamp(1.6rem,3.8vw,3.75rem)] transition-all duration-500 ${
+                        isOpen
+                          ? "text-white md:translate-x-2"
+                          : "text-white/65 group-hover:text-white md:group-hover:translate-x-2"
+                      }`}
+                    >
+                      {service.name}
+                    </span>
+                    <span className="hidden text-sm leading-relaxed text-white/55 md:block md:pr-6">
+                      {service.tagline}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className={`grid h-11 w-11 place-items-center rounded-full border transition-all duration-500 md:h-12 md:w-12 ${
+                        isOpen
+                          ? "rotate-45 border-white bg-white text-black"
+                          : "border-white/30 text-white group-hover:border-white"
+                      }`}
+                    >
+                      <Plus className="h-5 w-5" />
+                    </span>
+                  </button>
+                </h3>
+
+                <div
+                  id={panelId}
+                  hidden={!isOpen}
+                  className="grid gap-8 pb-10 pt-2 md:grid-cols-[5.5rem_1fr_1fr] md:gap-4"
+                >
+                  <div className="hidden md:block" />
+                  <div className="space-y-5 md:pr-8">
+                    <p className="text-base leading-relaxed text-white/75 md:text-lg">
+                      {service.cardBody}
+                    </p>
+                    <p className="font-mono text-xs uppercase tracking-[0.14em] text-white/50">
+                      Outcome — {service.outcome}
+                    </p>
+                  </div>
+                  <div className="flex flex-col justify-between gap-6">
+                    <ul className="space-y-2.5">
+                      {service.included.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-3 text-sm leading-relaxed text-white/66"
+                        >
+                          <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-white" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <button
+                      type="button"
+                      onClick={() => go("services", { anchor: service.slug })}
+                      className="group inline-flex w-fit items-center gap-2.5 rounded-full border border-white/25 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:border-white hover:bg-white hover:text-black"
+                    >
+                      Explore {service.shortName}
+                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </button>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
-  );
-}
-
-function ServiceCard({
-  service,
-  index,
-  onClick,
-}: {
-  service: (typeof SERVICES)[number];
-  index: number;
-  onClick: () => void;
-}) {
-  const ref = useReveal<HTMLButtonElement>();
-  return (
-    <button
-      ref={ref}
-      type="button"
-      onClick={onClick}
-      aria-label={`Learn more about ${service.name}`}
-      className="bb-reveal group relative w-full text-left bg-[var(--bb-bg-elevated)] hover:bg-[var(--bb-bg-elevated-2)] transition-colors duration-300 p-7 md:p-9"
-      style={{ transitionDelay: `${index * 60}ms` }}
-    >
-      {/* Top row: number + arrow */}
-      <div className="flex items-start justify-between">
-        <span
-          className="bb-text-mono"
-          style={{
-            fontSize: "0.75rem",
-            color: "var(--bb-text-tertiary)",
-            letterSpacing: "0.18em",
-            fontWeight: 500,
-          }}
-        >
-          0{service.order}
-        </span>
-        <span
-          className="text-[var(--bb-text-tertiary)] group-hover:text-[var(--bb-accent)] transition-all duration-300"
-          style={{
-            transform: "translate(0, 0)",
-          }}
-        >
-          <ArrowUpRight
-            size={18}
-            style={{
-              transform: "translate(0, 0)",
-              transition: "transform 300ms var(--ease-confident)",
-            }}
-            className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          />
-        </span>
-      </div>
-
-      {/* Big headline */}
-      <h3
-        className="bb-text-h3 mt-8"
-        style={{ color: "var(--bb-text-primary)", transition: "color 300ms var(--ease-confident)" }}
-      >
-        {service.name}
-      </h3>
-
-      {/* Body */}
-      <p
-        className="bb-text-body mt-3"
-        style={{ color: "var(--bb-text-secondary)", maxWidth: "42ch" }}
-      >
-        {service.cardBody}
-      </p>
-
-      {/* Bottom tag */}
-      <div className="mt-8 pt-5 border-t border-[var(--bb-border)]">
-        <span
-          className="bb-text-caption"
-          style={{
-            color: "var(--bb-text-tertiary)",
-            fontFamily: "var(--font-mono), ui-monospace, monospace",
-            textTransform: "uppercase",
-            letterSpacing: "0.14em",
-          }}
-        >
-          {service.shortName}
-        </span>
-      </div>
-    </button>
-  );
-}
-
-function CatchAllCard({
-  service,
-  index,
-  onClick,
-}: {
-  service: (typeof SERVICES)[number];
-  index: number;
-  onClick: () => void;
-}) {
-  const ref = useReveal<HTMLButtonElement>();
-  return (
-    <button
-      ref={ref}
-      type="button"
-      onClick={onClick}
-      aria-label={`Learn more about ${service.name}`}
-      className="bb-reveal group relative w-full text-left overflow-hidden"
-      style={{
-        transitionDelay: `${index * 60}ms`,
-        background: "linear-gradient(135deg, var(--bb-bg-elevated) 0%, var(--bb-bg-base) 100%)",
-        border: "1px solid var(--bb-border)",
-        borderRadius: "var(--radius-lg)",
-      }}
-    >
-      {/* Accent left rail */}
-      <span
-        className="absolute left-0 top-0 bottom-0"
-        style={{ width: 3, background: "var(--bb-accent)" }}
-        aria-hidden="true"
-      />
-      <div className="grid md:grid-cols-[1.3fr_1fr] gap-0">
-        <div className="p-7 md:p-9 flex flex-col" style={{ gap: "1rem" }}>
-          <span
-            className="bb-eyebrow bb-eyebrow--accent"
-            style={{ fontFamily: "var(--font-mono), ui-monospace, monospace" }}
-          >
-            + And everything else
-          </span>
-          <h3 className="bb-text-h3" style={{ color: "var(--bb-text-primary)" }}>
-            {service.cardHeadline}
-          </h3>
-          <p
-            className="bb-text-body"
-            style={{ color: "var(--bb-text-secondary)", maxWidth: "52ch" }}
-          >
-            {service.cardBody}
-          </p>
-          <div className="mt-auto pt-4">
-            <span className="bb-link-arrow">
-              See what fits
-              <ArrowUpRight size={14} />
-            </span>
-          </div>
-        </div>
-        <div className="relative min-h-[140px] border-t md:border-t-0 md:border-l border-[var(--bb-border)] flex items-center justify-center p-6">
-          <CatchAllVisual />
-        </div>
-      </div>
-    </button>
-  );
-}
-
-function CatchAllVisual() {
-  // A restrained grid of capability tags — monospace, faded, with a few
-  // accent dots. Ties to "all IT" without being busy.
-  const tags = [
-    "API", "CI/CD", "DB", "AUTH",
-    "WEBHOOK", "QUEUE", "CRON", "CACHE",
-    "MAIL", "SYNC", "PIPE", "DNS",
-  ];
-  return (
-    <div className="grid grid-cols-4 gap-2 w-full max-w-xs">
-      {tags.map((t, i) => (
-        <span
-          key={t}
-          className="bb-text-mono flex items-center justify-center rounded-[var(--radius-sm)] border py-2"
-          style={{
-            fontSize: "0.7rem",
-            letterSpacing: "0.06em",
-            color: i % 5 === 0 ? "var(--bb-accent)" : "var(--bb-text-tertiary)",
-            borderColor: i % 5 === 0 ? "var(--bb-accent)" : "var(--bb-border)",
-            background: i % 5 === 0 ? "rgba(255,201,60,0.06)" : "transparent",
-          }}
-        >
-          {t}
-        </span>
-      ))}
-    </div>
   );
 }

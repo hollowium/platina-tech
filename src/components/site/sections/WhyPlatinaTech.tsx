@@ -1,30 +1,50 @@
 "use client";
 
 import { VALUE_PROPS } from "@/lib/site/content";
-import { SectionHeading } from "@/components/site/ui/SectionHeading";
 import { useReveal } from "@/hooks/site/use-reveal";
 
 export function WhyPlatinaTech() {
-  return (
-    <section className="bb-section" aria-labelledby="why-heading">
-      <div className="bb-container">
-        <SectionHeading
-          eyebrow="Why Platina Tech"
-          title="Small, technical, and we hand over the keys."
-          subtitle="We are not the cheapest option and not the biggest. We are the studio you call when you want it built right, shipped on time, and owned by you at the end."
-        />
+  const headerRef = useReveal<HTMLDivElement>();
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3" style={{ marginTop: "clamp(2.5rem, 5vw, 3.5rem)" }}>
-          {VALUE_PROPS.map((vp, i) => (
-            <ValuePropCard key={vp.title} vp={vp} index={i} />
-          ))}
+  return (
+    <section
+      id="about"
+      aria-labelledby="why-heading"
+      className="relative border-t border-white/15 bg-black py-24 md:py-36"
+    >
+      <div className="container-x">
+        {/* Vygron 01 About sticky split layout */}
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <div ref={headerRef} className="bb-reveal lg:sticky lg:top-32">
+              <p className="eyebrow mb-6 flex items-center gap-3">
+                <span className="font-mono text-xs tracking-widest text-white">05</span>
+                <span aria-hidden="true" className="h-px w-8 bg-white/30" />
+                Why Platina Tech
+              </p>
+              <h2 id="why-heading" className="display text-[clamp(2.5rem,5.2vw,5.5rem)] text-white">
+                Small, technical, and you own everything.
+              </h2>
+              <p className="mt-6 max-w-md text-base leading-relaxed text-white/66">
+                We are the studio you call when you want software built right, shipped on time, and owned by you at the end.
+              </p>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 lg:col-start-7">
+            <div className="border-t border-white/15">
+              {VALUE_PROPS.map((vp, i) => (
+                <ValuePropRow key={vp.title} vp={vp} index={i} />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-function ValuePropCard({
+function ValuePropRow({
   vp,
   index,
 }: {
@@ -35,25 +55,16 @@ function ValuePropCard({
   return (
     <div
       ref={ref}
-      className="bb-reveal p-7 rounded-[var(--radius-md)] border border-[var(--bb-border)] bg-[var(--bb-bg-elevated)] h-full flex flex-col"
-      style={{ transitionDelay: `${index * 80}ms`, gap: "1rem" }}
+      className="bb-reveal border-b border-white/15 py-10 md:py-12"
+      style={{ transitionDelay: `${index * 70}ms` }}
     >
-      <div
-        className="flex items-center justify-center rounded-[var(--radius-sm)] border border-[var(--bb-border)] bg-[var(--bb-bg-elevated-2)]"
-        style={{ width: 40, height: 40 }}
-        aria-hidden="true"
-      >
-        <span
-          className="bb-text-mono"
-          style={{ color: "var(--bb-accent)", fontSize: "0.85rem", fontWeight: 500 }}
-        >
-          0{index + 1}
-        </span>
-      </div>
-      <h3 className="bb-text-h4" style={{ color: "var(--bb-text-primary)" }}>
+      <span className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">
+        0{index + 1}
+      </span>
+      <h3 className="display mt-4 text-2xl text-white md:text-4xl">
         {vp.title}
       </h3>
-      <p className="bb-text-body" style={{ color: "var(--bb-text-secondary)" }}>
+      <p className="mt-4 max-w-xl text-base leading-relaxed text-white/66 md:text-lg">
         {vp.body}
       </p>
     </div>

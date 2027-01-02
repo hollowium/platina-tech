@@ -87,7 +87,7 @@ Service shown on the legal pages.
 
 Contact details currently configured:
 
-- Email: `credulatech@gmail.com`
+- Email: `contact@sujith.tech`
 - Phones: `+91 63806 69869`, `+91 75388 23813`
 - LinkedIn: `https://www.linkedin.com/in/blackbeetechsolutions`
 - X: `https://x.com/BlackBeeTechSol`
